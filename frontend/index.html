@@ -1,0 +1,101 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CloudShield</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Fira+Code&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#544432",
+              primary: "#d2bbff",
+              "inverse-on-surface": "#303036",
+              "tertiary-fixed": "#e8ddff",
+              "on-primary-fixed": "#25005a",
+              "outline-variant": "#4a4455",
+              "primary-container": "#7c3aed",
+              "on-primary": "#3f008e",
+              "surface-container-high": "#2a292f",
+              "on-tertiary-fixed-variant": "#4f319c",
+              "surface-container-highest": "#35343a",
+              "on-primary-fixed-variant": "#5a00c6",
+              surface: "#131318",
+              "error-container": "#93000a",
+              error: "#ffb4ab",
+              "on-tertiary-fixed": "#21005e",
+              outline: "#958da1",
+              "inverse-primary": "#732ee4",
+              "surface-container": "#1f1f25",
+              "surface-dim": "#131318",
+              "on-secondary-fixed": "#25190a",
+              "on-background": "#e4e1e9",
+              "tertiary-container": "#6f54bf",
+              "surface-container-lowest": "#0e0e13",
+              "surface-bright": "#39383e",
+              "secondary-container": "#564634",
+              tertiary: "#cebdff",
+              "surface-variant": "#35343a",
+              "primary-fixed": "#eaddff",
+              "inverse-surface": "#e4e1e9",
+              "on-tertiary-container": "#ebe1ff",
+              "on-error-container": "#ffdad6",
+              "on-secondary-container": "#cbb59d",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#d2bbff",
+              "on-secondary": "#3c2e1d",
+              "on-surface-variant": "#ccc3d8",
+              "surface-container-low": "#1b1b20",
+              "secondary-fixed": "#f7dec5",
+              "secondary-fixed-dim": "#dac3ab",
+              "surface-tint": "#d2bbff",
+              "tertiary-fixed-dim": "#cebdff",
+              "on-tertiary": "#381385",
+              "on-primary-container": "#ede0ff",
+              background: "#131318",
+              secondary: "#dac3ab",
+              "on-surface": "#e4e1e9"
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+              mono: ["JetBrains Mono"]
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1.5rem",
+              full: "9999px"
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "cloudshield",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "start": "concurrently -n backend,frontend -c cyan,magenta \"npm start --workspace backend\" \"npm start --workspace frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

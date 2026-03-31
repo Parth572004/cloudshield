@@ -1,0 +1,49 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Env files
+.env
+.env.*
+*.env
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+.next/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+*.pem
+*.key
+*.crt
+
+# Coverage
+coverage/
+
+# Docker
+docker-compose.override.yml
+
+# Misc
+*.local
+
+.env
+node_modules/
