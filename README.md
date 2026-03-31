@@ -257,16 +257,6 @@ With CloudShield:
 
 ---
 
-## 👨‍💻 Author
-
-**Parth Gopakumar**
-
-* Cybersecurity Enthusiast
-* Cloud & DevSecOps Learner
-
-GitHub: https://github.com/Parth572004
-
----
 
 ## ⭐ Why This Project Matters
 
