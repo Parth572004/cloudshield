@@ -22,8 +22,8 @@ async function register(req, res, next) {
   }
 
   try {
-    const { name, email, password } = req.body;
-    const payload = await registerUser({ name, email, password });
+    const { name, email, password, cloudProvider, cloudConfig } = req.body;
+    const payload = await registerUser({ name, email, password, cloudProvider, cloudConfig });
 
     await logEvent({
       userId: payload.user.id,
@@ -32,7 +32,8 @@ async function register(req, res, next) {
       message: "user registered",
       metadata: {
         email,
-        accountType: payload.user.accountType
+        accountType: payload.user.accountType,
+        cloudProvider: payload.user.cloudProvider
       }
     });
 

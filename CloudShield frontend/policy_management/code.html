@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudShield | Policies</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;family=Fira+Code&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#544432",
+              "primary": "#d2bbff",
+              "inverse-on-surface": "#303036",
+              "tertiary-fixed": "#e8ddff",
+              "on-primary-fixed": "#25005a",
+              "outline-variant": "#4a4455",
+              "primary-container": "#7c3aed",
+              "on-primary": "#3f008e",
+              "surface-container-high": "#2a292f",
+              "on-tertiary-fixed-variant": "#4f319c",
+              "surface-container-highest": "#35343a",
+              "on-primary-fixed-variant": "#5a00c6",
+              "surface": "#131318",
+              "error-container": "#93000a",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#21005e",
+              "outline": "#958da1",
+              "inverse-primary": "#732ee4",
+              "surface-container": "#1f1f25",
+              "surface-dim": "#131318",
+              "on-secondary-fixed": "#25190a",
+              "on-background": "#e4e1e9",
+              "tertiary-container": "#6f54bf",
+              "surface-container-lowest": "#0e0e13",
+              "surface-bright": "#39383e",
+              "secondary-container": "#564634",
+              "tertiary": "#cebdff",
+              "surface-variant": "#35343a",
+              "primary-fixed": "#eaddff",
+              "inverse-surface": "#e4e1e9",
+              "on-tertiary-container": "#ebe1ff",
+              "on-error-container": "#ffdad6",
+              "on-secondary-container": "#cbb59d",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#d2bbff",
+              "on-secondary": "#3c2e1d",
+              "on-surface-variant": "#ccc3d8",
+              "surface-container-low": "#1b1b20",
+              "secondary-fixed": "#f7dec5",
+              "secondary-fixed-dim": "#dac3ab",
+              "surface-tint": "#d2bbff",
+              "tertiary-fixed-dim": "#cebdff",
+              "on-tertiary": "#381385",
+              "on-primary-container": "#ede0ff",
+              "background": "#131318",
+              "secondary": "#dac3ab",
+              "on-surface": "#e4e1e9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["Fira Code"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .syntax-key { color: #D2BBFF; }
+        .syntax-string { color: #DAC3AB; }
+        .syntax-bool { color: #7C3AED; }
+        .syntax-num { color: #CEBDFF; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container/30">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#131318]/70 backdrop-blur-3xl shadow-[24px_0_48px_rgba(0,0,0,0.4)] z-[60] flex flex-col p-4 space-y-2 font-['Manrope'] antialiased tracking-tight">
+<div class="flex items-center gap-3 px-2 mb-8 mt-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#D2BBFF]">CloudShield</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-60">Secure SaaS</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-all duration-200 hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<!-- Resources -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-all duration-200 hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dns">dns</span>
+<span class="text-sm font-medium">Resources</span>
+</a>
+<!-- Policies (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#D2BBFF] bg-[#7C3AED]/20 rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.4)] border-r-2 border-[#7C3AED]" href="#">
+<span class="material-symbols-outlined" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="text-sm font-bold">Policies</span>
+</a>
+<!-- Alerts -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-all duration-200 hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-sm font-medium">Alerts</span>
+</a>
+<!-- Auto-Heal Logs -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-all duration-200 hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="text-sm font-medium">Auto-Heal Logs</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-all duration-200 hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-all duration-200 hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-error transition-all duration-200 hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-50 bg-[#131318]/70 backdrop-blur-[32px] border-b border-[#4A4455]/10 flex justify-between items-center px-8">
+<div class="flex items-center gap-4">
+<span class="text-sm font-headline font-extrabold tracking-tight text-on-surface">POLICIES <span class="mx-2 text-outline-variant font-normal">/</span> <span class="text-primary font-medium">INFRASTRUCTURE SEC</span></span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full ring-2 ring-surface"></span>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/20"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Alex Chen</p>
+<p class="text-[10px] text-on-surface-variant">Security Lead</p>
+</div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high overflow-hidden ring-1 ring-outline-variant/20 group-hover:ring-primary/40 transition-all">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a tech security lead with clean lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxWTyfjcmXMRbUkx19SW_gFiSvsceGonNTUlR3lCG_s2iMrwZkSNONWntwi-z5vP3I8KZphC7VDr9X-_a5yG9kqUT7MaSzWUzpMUQ9qE5wJii9uc0uBE6cok_vcHkYHO2PpJezc7DbVoxC0asbjjKfGL1Z1ub0OrR8PmfUJ0xpfMZg6R3J8YQpj9Oxob3POy4BfCUZDuFnoi79npQgRcDo0ENezaEESdjEm5zLGEVllsgWanrLstMV5jSfm3QzhIAmHA6ptv4hAK7x"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-12 min-h-screen bg-surface">
+<!-- Header Section -->
+<section class="mb-12 flex justify-between items-end">
+<div class="max-w-2xl">
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight mb-4">Security Policies</h2>
+<p class="text-lg text-on-surface-variant leading-relaxed">Define and enforce infrastructure-as-code guardrails. High-fidelity policy orchestration for multi-cloud environments.</p>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary-container text-on-primary-container font-headline font-bold rounded-xl shadow-[0_8px_24px_rgba(124,58,237,0.3)] hover:translate-y-[-2px] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+                Upload Policy
+            </button>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Active Policies Card (Large) -->
+<div class="col-span-8 bg-surface-container-low rounded-2xl p-8 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-primary-container/10 transition-all duration-700"></div>
+<div class="flex justify-between items-center mb-10 relative z-10">
+<div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-1">Active Policy Definitions</h3>
+<p class="text-sm text-on-surface-variant">12 enforced in production cluster</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high text-primary text-[10px] font-bold tracking-widest uppercase rounded-full">LIVE HUD</span>
+</div>
+</div>
+<div class="space-y-4 relative z-10">
+<!-- Policy Row 1 -->
+<div class="group/item flex items-center justify-between p-5 bg-surface-container-lowest rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-outline-variant/10">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-[#2A292F] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">lock_reset</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">IAM-Least-Privilege-V2</h4>
+<p class="text-xs text-on-surface-variant mt-1">Enforcing granular access on S3 and RDS</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface uppercase tracking-tighter">Compliant</p>
+<p class="text-[10px] text-on-surface-variant">Checked 4m ago</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_rgba(210,187,255,0.6)]"></div>
+</div>
+</div>
+<!-- Policy Row 2 -->
+<div class="group/item flex items-center justify-between p-5 bg-surface-container-lowest rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-outline-variant/10">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-[#2A292F] flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">router</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">VPC-Ingress-Filtering</h4>
+<p class="text-xs text-on-surface-variant mt-1">Blocking port 22/3389 across all VPCs</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface uppercase tracking-tighter">Active</p>
+<p class="text-[10px] text-on-surface-variant">Checked 12m ago</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_12px_rgba(218,195,171,0.6)]"></div>
+</div>
+</div>
+<!-- Policy Row 3 -->
+<div class="group/item flex items-center justify-between p-5 bg-surface-container-lowest rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-outline-variant/10">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-[#2A292F] flex items-center justify-center text-error">
+<span class="material-symbols-outlined">gpp_maybe</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Encryption-at-Rest</h4>
+<p class="text-xs text-on-surface-variant mt-1">KMS CMK validation for EBS volumes</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-error uppercase tracking-tighter">Alerting</p>
+<p class="text-[10px] text-on-surface-variant">2 resources failing</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-error shadow-[0_0_12px_rgba(255,180,171,0.6)] animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Policy Insights (Narrow) -->
+<div class="col-span-4 flex flex-col gap-8">
+<div class="bg-surface-container-high rounded-2xl p-6 border border-outline-variant/5">
+<h3 class="text-sm font-label font-bold uppercase tracking-widest text-secondary mb-6 flex items-center gap-2">
+<span class="w-1 h-4 bg-secondary rounded-full"></span>
+                        Coverage Analytics
+                    </h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="text-on-surface-variant">Global Compliance Score</span>
+<span class="text-on-surface font-bold">94%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="w-[94%] h-full bg-gradient-to-r from-primary to-primary-container"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4">
+<div class="p-4 bg-surface-container-lowest rounded-xl text-center">
+<p class="text-2xl font-headline font-extrabold text-on-surface">1,248</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Resources Scanned</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-xl text-center">
+<p class="text-2xl font-headline font-extrabold text-primary">0</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Critical Fails</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-gradient-to-br from-primary-container/20 to-surface-container-low rounded-2xl p-6 border border-primary-container/10 relative overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay group-hover:scale-105 transition-transform duration-1000" data-alt="abstract high-tech circuit board aesthetic with glowing lines and deep purple lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlvOA8mWSN1jd8EOkFgg77CpAQPkuLdM-qHED0P5jsNPRpa3fyZK-KEtQ_ajwlFQpdrKw91qeAAwFsCRnT3TjwBYrO_NIwD316lBItyzp6NQ8lsnEpIAvDCcl9zcf_CzsBqh_x6KsZKX-QMOc6_bTt4TAbbL4IirU9mqTN_IkApvrSykj1H9U2uWXhb2O86WLGM2A2oXEqzAQTs0o-m9wmnUvaZnkSlvUro81xgBbZB7eH8FcxeG2cTL3GjsDfJNLBR2q1pFzJqQrC"/>
+<div class="relative z-10">
+<h3 class="text-lg font-headline font-bold text-on-surface mb-3">AI Policy Assistant</h3>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Let CloudShield generate Rego policies from natural language descriptions.</p>
+<button class="w-full py-3 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg text-xs font-bold uppercase tracking-widest transition-all">Launch Prompt</button>
+</div>
+</div>
+</div>
+<!-- JSON Preview Block (Full Width Content) -->
+<div class="col-span-12 bg-[#11111A] rounded-2xl p-10 shadow-2xl relative">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-secondary/40"></div>
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
+</div>
+<span class="text-xs font-mono text-outline-variant tracking-wider">iam_enforcement.rego — (Draft)</span>
+</div>
+<div class="flex gap-3">
+<button class="p-2 hover:bg-white/5 rounded-lg text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+<button class="px-4 py-1.5 bg-surface-container-highest border border-outline-variant/20 rounded-lg text-xs font-bold text-on-surface hover:bg-surface-container-high transition-colors">
+                            REVERT
+                        </button>
+</div>
+</div>
+<pre class="font-mono text-sm leading-relaxed overflow-x-auto custom-scrollbar"><span class="text-outline-variant italic">// CloudShield Automated Policy Definition</span>
+<span class="syntax-key">package</span> cloudshield.iam.authz
+
+<span class="syntax-key">default</span> allow = <span class="syntax-bool">false</span>
+
+<span class="text-outline-variant"># Enforce MFA for all administrative actions</span>
+<span class="syntax-key">allow</span> {
+    <span class="syntax-key">input.method</span> == <span class="syntax-string">"DELETE"</span>
+    <span class="syntax-key">input.user.mfa_enabled</span> == <span class="syntax-bool">true</span>
+    <span class="syntax-key">data.authorized_admins</span>[<span class="syntax-key">input.user.id</span>]
+}
+
+<span class="text-outline-variant"># Global Resource Constraints</span>
+<span class="syntax-key">policy_metadata</span>: {
+    <span class="syntax-string">"id"</span>: <span class="syntax-string">"pol-iam-08"</span>,
+    <span class="syntax-string">"version"</span>: <span class="syntax-num">1.42</span>,
+    <span class="syntax-string">"environment"</span>: <span class="syntax-string">"production"</span>,
+    <span class="syntax-string">"auto_remediate"</span>: <span class="syntax-bool">true</span>,
+    <span class="syntax-string">"severity"</span>: <span class="syntax-num">5</span>
+}
+
+<span class="syntax-key">violation</span>[<span class="syntax-key">msg</span>] {
+    <span class="syntax-key">input.resource.tags.owner</span> == <span class="syntax-string">""</span>
+    <span class="syntax-key">msg</span> := <span class="syntax-string">"Every resource must have an 'owner' tag."</span>
+}</pre>
+<!-- Editor Overlay Indicator -->
+<div class="absolute bottom-6 right-10 flex items-center gap-2">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-[10px] font-mono text-primary uppercase tracking-[0.2em] font-bold">Live Validating...</span>
+</div>
+</div>
+</div>
+<!-- Footer Spacer -->
+<div class="h-20"></div>
+</main>
+<!-- Floating Pulse Status -->
+<div class="fixed bottom-8 right-8 bg-surface-container-highest/60 backdrop-blur-xl px-4 py-2 rounded-full border border-outline-variant/10 shadow-2xl flex items-center gap-3 z-40">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#D2BBFF]"></span>
+<span class="text-[10px] font-label font-bold tracking-widest text-on-surface">NODE-US-EAST-1</span>
+</div>
+<div class="w-[1px] h-3 bg-outline-variant/30"></div>
+<span class="text-[10px] font-label font-medium text-on-surface-variant">LATEST SCAN: <span class="text-on-surface">JUST NOW</span></span>
+</div>
+</body></html>

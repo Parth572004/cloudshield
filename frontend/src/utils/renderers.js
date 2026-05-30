@@ -205,21 +205,27 @@ export function renderPolicyCards(policies = []) {
     .slice(0, 6)
     .map((policy) => {
       const isCritical = policy.severity === "critical";
+      const ruleCount = Array.isArray(policy.parsedRules) ? policy.parsedRules.length : 0;
+      const description = policy.isMarkdown
+        ? `Markdown directives${policy.autoHealThreshold ? ` • Auto-heal ${policy.autoHealThreshold}` : ""}${
+            ruleCount ? ` • ${ruleCount} executable rule${ruleCount === 1 ? "" : "s"}` : ""
+          }`
+        : `If ${escapeHtml(JSON.stringify(policy.condition))} then ${escapeHtml(policy.action)}`;
 
       return `
         <div class="group/item flex items-center justify-between p-5 bg-surface-container-lowest rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-outline-variant/10">
           <div class="flex items-center gap-5">
             <div class="w-12 h-12 rounded-lg bg-[#2A292F] flex items-center justify-center ${isCritical ? "text-error" : "text-primary"}">
-              <span class="material-symbols-outlined">${isCritical ? "gpp_maybe" : "lock_reset"}</span>
+              <span class="material-symbols-outlined">${policy.isMarkdown ? "description" : isCritical ? "gpp_maybe" : "lock_reset"}</span>
             </div>
             <div>
               <h4 class="font-bold text-on-surface">${escapeHtml(policy.policyName)}</h4>
-              <p class="text-xs text-on-surface-variant mt-1">If ${escapeHtml(JSON.stringify(policy.condition))} then ${escapeHtml(policy.action)}</p>
+              <p class="text-xs text-on-surface-variant mt-1">${description}</p>
             </div>
           </div>
           <div class="flex items-center gap-8">
             <div class="text-right">
-              <p class="text-xs font-bold ${isCritical ? "text-error" : "text-on-surface"} uppercase tracking-tighter">${isCritical ? "Alerting" : "Active"}</p>
+              <p class="text-xs font-bold ${isCritical ? "text-error" : "text-on-surface"} uppercase tracking-tighter">${policy.isMarkdown ? "Directives" : isCritical ? "Alerting" : "Active"}</p>
               <p class="text-[10px] text-on-surface-variant">${formatRelativeTime(policy.createdAt || new Date())}</p>
             </div>
             <div class="w-2 h-2 rounded-full ${isCritical ? "bg-error" : "bg-primary"} shadow-[0_0_12px_rgba(210,187,255,0.6)]"></div>

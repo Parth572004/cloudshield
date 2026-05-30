@@ -1,6 +1,13 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const store = require("./storeService");
+const {
+  encryptCloudConfig,
+  getUserCloudProfile,
+  normalizeCloudConfigForStorage,
+  normalizeCloudProvider,
+  testCloudConnection
+} = require("./cloudService");
 
 function jwtSecret() {
   return process.env.JWT_SECRET || "cloudshield-demo-secret";
@@ -11,7 +18,8 @@ function sanitizeUser(user) {
     id: String(user._id),
     name: user.name,
     email: user.email,
-    accountType: user.accountType || "standard"
+    accountType: user.accountType || "standard",
+    ...getUserCloudProfile(user)
   };
 }
 
@@ -21,7 +29,9 @@ function createToken(user) {
       sub: String(user._id),
       email: user.email,
       name: user.name,
-      accountType: user.accountType || "standard"
+      accountType: user.accountType || "standard",
+      cloudProvider: user.cloudProvider || null,
+      cloudConnected: Boolean(user.cloudConnected)
     },
     jwtSecret(),
     {
@@ -30,7 +40,7 @@ function createToken(user) {
   );
 }
 
-async function registerUser({ name, email, password }) {
+async function registerUser({ name, email, password, cloudProvider, cloudConfig }) {
   const existingUser = await store.findUserByEmail(email);
 
   if (existingUser) {
@@ -39,17 +49,26 @@ async function registerUser({ name, email, password }) {
     throw error;
   }
 
+  const normalizedProvider = normalizeCloudProvider(cloudProvider);
+  const normalizedCloudConfig = normalizeCloudConfigForStorage(normalizedProvider, cloudConfig || {});
+  const connection = await testCloudConnection(normalizedProvider, normalizedCloudConfig);
   const passwordHash = await bcrypt.hash(password, 10);
   const user = await store.createUser({
     name,
     email,
     passwordHash,
-    accountType: "standard"
+    accountType: "standard",
+    cloudProvider: normalizedProvider,
+    cloudConfigEncrypted: encryptCloudConfig(normalizedCloudConfig),
+    cloudConnected: connection.success,
+    cloudConnectedAt: connection.success ? new Date().toISOString() : null,
+    cloudConnectionMode: connection.mode || null
   });
 
   return {
     user: sanitizeUser(user),
-    token: createToken(user)
+    token: createToken(user),
+    cloudConnection: connection
   };
 }
 
@@ -78,5 +97,6 @@ async function loginUser({ email, password }) {
 
 module.exports = {
   loginUser,
-  registerUser
+  registerUser,
+  sanitizeUser
 };

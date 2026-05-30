@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudShield | Auto-Heal Logs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#544432",
+                        "primary": "#d2bbff",
+                        "inverse-on-surface": "#303036",
+                        "tertiary-fixed": "#e8ddff",
+                        "on-primary-fixed": "#25005a",
+                        "outline-variant": "#4a4455",
+                        "primary-container": "#7c3aed",
+                        "on-primary": "#3f008e",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed-variant": "#4f319c",
+                        "surface-container-highest": "#35343a",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface": "#131318",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#21005e",
+                        "outline": "#958da1",
+                        "inverse-primary": "#732ee4",
+                        "surface-container": "#1f1f25",
+                        "surface-dim": "#131318",
+                        "on-secondary-fixed": "#25190a",
+                        "on-background": "#e4e1e9",
+                        "tertiary-container": "#6f54bf",
+                        "surface-container-lowest": "#0e0e13",
+                        "surface-bright": "#39383e",
+                        "secondary-container": "#564634",
+                        "tertiary": "#cebdff",
+                        "surface-variant": "#35343a",
+                        "primary-fixed": "#eaddff",
+                        "inverse-surface": "#e4e1e9",
+                        "on-tertiary-container": "#ebe1ff",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#cbb59d",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary": "#3c2e1d",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container-low": "#1b1b20",
+                        "secondary-fixed": "#f7dec5",
+                        "secondary-fixed-dim": "#dac3ab",
+                        "surface-tint": "#d2bbff",
+                        "tertiary-fixed-dim": "#cebdff",
+                        "on-tertiary": "#381385",
+                        "on-primary-container": "#ede0ff",
+                        "background": "#131318",
+                        "secondary": "#dac3ab",
+                        "on-surface": "#e4e1e9"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131318;
+            color: #e4e1e9;
+            font-family: 'Inter', sans-serif;
+        }
+        .terminal-glow {
+            box-shadow: inset 0 0 40px rgba(124, 58, 237, 0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a292f;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#131318]/70 backdrop-blur-3xl shadow-[24px_0_48px_rgba(0,0,0,0.4)] z-[60] font-['Manrope'] antialiased tracking-tight">
+<div class="flex flex-col h-full p-4 space-y-2">
+<div class="px-4 py-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-lg" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#D2BBFF]">CloudShield</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/60 font-bold">Secure SaaS</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">dns</span>
+<span class="text-sm font-medium">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Policies</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="text-sm font-medium">Alerts</span>
+</a>
+<!-- Active State for Auto-Heal Logs -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#D2BBFF] bg-[#7C3AED]/20 rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.4)] border-r-2 border-[#7C3AED] active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-sm font-medium">Auto-Heal Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg active:scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-error transition-colors hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-50 bg-[#131318]/70 backdrop-blur-[32px] border-b border-[#4A4455]/10">
+<div class="flex justify-between items-center px-8 w-full h-full">
+<div class="flex items-center gap-4">
+<span class="text-on-surface-variant font-medium text-sm flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(210,187,255,0.6)]"></span>
+                    System Status: Operational
+                </span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative cursor-pointer hover:text-[#D2BBFF] transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary-container rounded-full"></span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/20">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Alex Chen</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Security Lead</p>
+</div>
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant/30" data-alt="professional headshot of a middle-aged asian man with glasses smiling in a clean corporate environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZgxBVMcuI5geFpBgtbTC6kkxb5kg9l5ILoReUGwWKAX8Zbz0a0_3oK3lGbrbU3itcoyPYeH8kh4Pv0oYv5T1_2OIjP1LNsjn1CFMewYmNcQp4VWsN9g5Ps_wTBfm9Z3nDX9BXeh3uIQHqI60OkjhIBM7NiKcvX70IP4E0sJ5GU1KFQCW4AOQ0eQXBZu784YWJDChbLX6UJv6m2oMyYF6-FMZv2QyPg_T21wXY7FjbuJHO8shL9a05U_kAdelYXrIAJs_wwMKr0gUp"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface">
+<div class="p-12 max-w-7xl mx-auto">
+<!-- Page Header -->
+<header class="mb-12 flex justify-between items-end">
+<div class="space-y-2">
+<h2 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface">Auto-Heal Logs</h2>
+<p class="text-on-surface-variant max-w-2xl font-body leading-relaxed">
+                        Observing real-time corrective actions and autonomous infrastructure stabilization protocols across your global cluster.
+                    </p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-highest border border-outline-variant/20 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export Archive
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-primary-container text-on-primary-container rounded-lg text-sm font-bold shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">pause</span>
+                        Pause Stream
+                    </button>
+</div>
+</header>
+<!-- Stats Overview - Asymmetric Layout -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<div class="col-span-8 bg-surface-container-low rounded-xl p-8 border border-outline-variant/10 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
+<div class="relative z-10 flex justify-between">
+<div>
+<p class="text-[10px] uppercase tracking-[0.2em] text-primary/80 font-bold mb-4">Total Interventions (24h)</p>
+<h3 class="text-5xl font-extrabold font-headline text-on-surface tracking-tighter">1,284</h3>
+<div class="flex items-center gap-2 mt-4 text-primary text-sm font-medium">
+<span class="material-symbols-outlined text-base">trending_up</span>
+<span>+12.4% vs last period</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8 text-right">
+<div>
+<p class="text-xs text-on-surface-variant font-medium">Critical Fixes</p>
+<p class="text-xl font-bold text-on-surface mt-1">42</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-medium">Success Rate</p>
+<p class="text-xl font-bold text-secondary mt-1">99.98%</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-medium">Avg. Heal Time</p>
+<p class="text-xl font-bold text-on-surface mt-1">1.2s</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-medium">Resources Saved</p>
+<p class="text-xl font-bold text-on-surface mt-1">$4.2k</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-4 bg-gradient-to-br from-secondary-container/40 to-surface-container-low rounded-xl p-8 border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<p class="text-[10px] uppercase tracking-[0.2em] text-secondary font-bold mb-2">Primary Target</p>
+<h4 class="text-xl font-bold text-on-surface">Kubernetes Ingress</h4>
+<p class="text-xs text-on-surface-variant/80 mt-1">AWS-US-EAST-1 Cluster</p>
+</div>
+<div class="h-16 w-full bg-surface-container-lowest/50 rounded-lg overflow-hidden flex items-end gap-1 px-2 pb-2">
+<!-- Tiny Sparkline Mock -->
+<div class="w-full bg-secondary/20 h-4 rounded-t-sm"></div>
+<div class="w-full bg-secondary/40 h-8 rounded-t-sm"></div>
+<div class="w-full bg-secondary/30 h-6 rounded-t-sm"></div>
+<div class="w-full bg-secondary/60 h-10 rounded-t-sm"></div>
+<div class="w-full bg-secondary h-14 rounded-t-sm"></div>
+<div class="w-full bg-secondary/50 h-9 rounded-t-sm"></div>
+<div class="w-full bg-secondary/30 h-5 rounded-t-sm"></div>
+<div class="w-full bg-secondary/70 h-12 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Central Terminal Panel -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-2xl terminal-glow overflow-hidden flex flex-col h-[600px]">
+<!-- Terminal Header -->
+<div class="bg-surface-container-highest px-6 py-4 flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-secondary/40"></div>
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
+</div>
+<div class="h-4 w-px bg-outline-variant/30 mx-2"></div>
+<span class="text-xs font-mono text-on-surface-variant font-medium tracking-wide">auto_heal_daemon_v4.2.0.log</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="text-[10px] font-mono uppercase tracking-widest bg-surface-container-low px-2 py-0.5 rounded">UTC -05:00</span>
+<span class="material-symbols-outlined text-lg cursor-pointer hover:text-primary transition-colors">fullscreen</span>
+</div>
+</div>
+<!-- Terminal Body -->
+<div class="flex-1 p-8 font-mono text-sm leading-relaxed overflow-y-auto space-y-3">
+<div class="flex gap-4 group">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:22:01.042]</span>
+<span class="text-primary font-bold tracking-tight">SYSTEM:</span>
+<span class="text-on-surface/90">Daemon initialized. Handshaking with AWS CloudWatch... <span class="text-secondary">OK</span></span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:22:01.048]</span>
+<span class="text-primary font-bold tracking-tight">SYSTEM:</span>
+<span class="text-on-surface/90">Loading policy 'Strict-DDoS-Mitigation-2024'... <span class="text-secondary">LOADED</span></span>
+</div>
+<div class="h-4"></div>
+<div class="flex gap-4 py-2 px-4 bg-primary/5 rounded border-l-2 border-primary">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:23:45.112]</span>
+<span class="text-error font-bold tracking-tight">ALERT:</span>
+<span class="text-on-surface/90">Anomaly detected in <code class="bg-surface-container-high px-1 rounded text-primary-fixed">pod/ingress-controller-8fa1</code>. CPU spike &gt; 95%.</span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:23:45.120]</span>
+<span class="text-secondary font-bold tracking-tight">HEAL:</span>
+<span class="text-on-surface/90">Initiating vertical scaling sequence...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:23:45.450]</span>
+<span class="text-secondary font-bold tracking-tight">HEAL:</span>
+<span class="text-on-surface/90">Resources updated: <code class="text-secondary-fixed">limits.cpu: 2000m -&gt; 4000m</code></span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:23:47.882]</span>
+<span class="text-secondary font-bold tracking-tight">SUCCESS:</span>
+<span class="text-on-surface/90">Pod status: <span class="italic">Running</span>. Latency normalized to 14ms.</span>
+</div>
+<div class="h-4"></div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:25:11.902]</span>
+<span class="text-primary font-bold tracking-tight">SYSTEM:</span>
+<span class="text-on-surface/90">Scanning 148 global endpoints for configuration drift...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:25:13.221]</span>
+<span class="text-secondary font-bold tracking-tight">HEAL:</span>
+<span class="text-on-surface/90">Drift detected in <code class="text-primary-fixed">s3://security-logs-bucket</code> policy.</span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:25:13.310]</span>
+<span class="text-secondary font-bold tracking-tight">HEAL:</span>
+<span class="text-on-surface/90">Applying terraform-state synchronization... <span class="text-secondary">OK</span></span>
+</div>
+<div class="flex gap-4 py-2 px-4 bg-error-container/20 rounded border-l-2 border-error">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:28:44.001]</span>
+<span class="text-error font-bold tracking-tight">ERROR:</span>
+<span class="text-on-surface/90">Permission denied while re-syncing <code class="text-error">iam/cloudshield-auto-healer</code>.</span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:28:44.102]</span>
+<span class="text-primary font-bold tracking-tight">SYSTEM:</span>
+<span class="text-on-surface/90">Retrying with elevated service-account token...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:28:45.092]</span>
+<span class="text-secondary font-bold tracking-tight">SUCCESS:</span>
+<span class="text-on-surface/90">IAM policy re-sync complete. Audited by Security Trail.</span>
+</div>
+<div class="flex gap-4 group">
+<span class="text-on-surface-variant/40 shrink-0 select-none">[14:30:00.000]</span>
+<span class="text-primary font-bold tracking-tight">SYSTEM:</span>
+<span class="text-on-surface/90">Generating periodic health report... <span class="inline-block w-2 h-4 bg-primary align-middle ml-1 animate-[pulse_1s_infinite]"></span></span>
+</div>
+</div>
+<!-- Terminal Footer -->
+<div class="bg-surface-container px-6 py-3 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Line Count</span>
+<span class="text-xs font-mono text-on-surface">14,892</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Data Rate</span>
+<span class="text-xs font-mono text-secondary">4.2 KB/s</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-base">search</span>
+<input class="bg-transparent border-none text-xs font-mono text-on-surface placeholder:text-on-surface-variant/40 focus:ring-0 w-48" placeholder="Filter logs (e.g. 'error')" type="text"/>
+</div>
+</div>
+</div>
+<!-- Footer Details -->
+<footer class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-outline-variant/10 pt-12">
+<div class="space-y-4">
+<h5 class="text-sm font-bold text-on-surface tracking-tight">Retention Policy</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                        Logs are stored in hot-storage for 30 days before being migrated to encrypted cold-storage (Glacier) for 7 years compliance.
+                    </p>
+</div>
+<div class="space-y-4">
+<h5 class="text-sm font-bold text-on-surface tracking-tight">Data Integrity</h5>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant">Blockchain Hash</p>
+<p class="text-xs font-mono text-on-surface">0x88f...1a2b</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h5 class="text-sm font-bold text-on-surface tracking-tight">Active Agents</h5>
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="close-up of a young male software engineer profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdEpHXtM-08q0-OpPtJlrgvzx9MQ1SVS1jLwnBeHe-CgDy2xH__REZTPGlCFF5GnCszalRUZ2mchB9mqMPs0kgaDC8d57iUEjT-1c7ozuZQ1yPyOZLRj5bCnpqNzyz9mDbjqnpKJSU8zBRpFM5M5XCKeiGB9qxRTIshJyUUzmpGWODrhCyYDzkKtozCZgxBAWuAFZYNr0zZ20tiEshpLkPc4ozIxK09mrW4PwJRAfPRefiopzwvIx-mceoe49grwOHXb15mzmCF_bC"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="professional female devops engineer portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-cTcVLPk3SC9jTkla3NS57akqT35aEGduNHFZC3j_pWRBtKaasGtm-isCs2Q3tXVN2iUNX2EiYFuaioTk-KensEEUpjVXL_6kOIgDNcItCRNwRujMk3qkQXBqym0WgDlIVMZ3JLf9T0MwhBKpYwjotcdnLp2PliO8NxeUE1IDZgdaROo6lAphNk7ZGWXPUaGpFDbsS3q-VNEiE5UnEO9Ufk3nWTapzCSt8i29xXt8bTQ6LMUyQqljgRfMWsVT7nyz6yhIkuvJrLsR"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="corporate male executive portrait in office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB4W0XqzUr97mly6ZLbyLXX_d7xaZwUcJEVtT1WqVbqhq1O_so2RFyfV-ZoKEWK-02DyDP1GxFsJbtIcPtUATEeinIjobNLd0UhK_OLBmZNVE6Y4xD0tsj7n247TEuOldH0YcJ-c-JpNwNeegE2UetWRrqFmCHCy97j9PWJVfsxE9emQy_SIum4q78RZ1TtZlJG5e9Fs2ec2iSc7l1zQSw_kS86efp_Y0r9wDK9BfwMF6fUhJ6k7ntAQonQ31LE7zoGcMc73AqXo7B"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+12</div>
+</div>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

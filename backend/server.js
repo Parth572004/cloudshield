@@ -30,7 +30,7 @@ app.use(
     crossOriginResourcePolicy: false
   })
 );
-app.use(express.json({ limit: "1mb" }));
+app.use(express.json({ limit: "4mb" }));
 
 app.get("/api/health", (req, res) => {
   res.json({
@@ -42,6 +42,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", authMiddleware, dashboardRoutes);
 app.use("/api/scans", authMiddleware, scanRoutes);
 app.use("/api/policies", authMiddleware, policyRoutes);
+app.use("/api/policy", authMiddleware, policyRoutes);
 app.use("/api/logs", authMiddleware, logRoutes);
 app.use("/api/settings", authMiddleware, settingsRoutes);
 

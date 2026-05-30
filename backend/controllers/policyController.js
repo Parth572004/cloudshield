@@ -1,11 +1,11 @@
 const { validationResult } = require("express-validator");
 const store = require("../services/storeService");
-const { normalizePolicyInput } = require("../services/policyEngineService");
+const { normalizePolicyInput, prepareUploadedPolicies } = require("../services/policyEngineService");
 const { logEvent } = require("../services/logService");
 
 async function listPolicies(req, res, next) {
   try {
-    const policies = await store.getPolicies();
+    const policies = await store.getPolicies(req.user.id);
     res.json({ policies });
   } catch (error) {
     next(error);
@@ -44,7 +44,43 @@ async function createPolicy(req, res, next) {
   }
 }
 
+async function uploadPolicy(req, res, next) {
+  try {
+    const upload = prepareUploadedPolicies(req.body);
+    const policies = [];
+
+    for (const policyPayload of upload.policies) {
+      const createdPolicy = await store.createPolicy({
+        ...policyPayload,
+        createdBy: req.user.id
+      });
+      policies.push(createdPolicy);
+    }
+
+    await logEvent({
+      userId: req.user.id,
+      category: "policy",
+      level: "success",
+      message: "policy upload completed",
+      metadata: {
+        format: upload.detectedFormat,
+        policyCount: policies.length
+      }
+    });
+
+    return res.status(201).json({
+      message: "Policy uploaded successfully.",
+      policies,
+      parsedRules: upload.parsedRules,
+      detectedFormat: upload.detectedFormat
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   createPolicy,
-  listPolicies
+  listPolicies,
+  uploadPolicy
 };

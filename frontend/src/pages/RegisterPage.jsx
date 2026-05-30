@@ -6,6 +6,59 @@ import { useAuth } from "../context/AuthContext";
 import { bindClick, extractErrorMessage, findByText, syncInputValue } from "../utils/ui";
 import registerTemplate from "../../../CloudShield frontend/registration/code.html?raw";
 
+function buildCloudConfig(form) {
+  if (form.cloudProvider === "aws") {
+    return {
+      accessKey: form.awsAccessKey,
+      secretKey: form.awsSecretKey,
+      region: form.awsRegion
+    };
+  }
+
+  if (form.cloudProvider === "azure") {
+    return {
+      tenantId: form.azureTenantId,
+      clientId: form.azureClientId,
+      clientSecret: form.azureClientSecret,
+      subscriptionId: form.azureSubscriptionId
+    };
+  }
+
+  let serviceAccountJson = form.gcpServiceAccountJson;
+
+  try {
+    serviceAccountJson = JSON.parse(form.gcpServiceAccountJson || "{}");
+  } catch (error) {
+    throw new Error("Service Account JSON must be valid JSON.");
+  }
+
+  return {
+    serviceAccountJson
+  };
+}
+
+function syncTextareaValue(input, value) {
+  if (!input || document.activeElement === input) {
+    return;
+  }
+
+  input.value = value ?? "";
+}
+
+function syncSelectValue(input, value) {
+  if (!input || document.activeElement === input) {
+    return;
+  }
+
+  input.value = value ?? "";
+}
+
+function toggleProviderPanels(container, provider) {
+  container.querySelectorAll("[data-provider-panel]").forEach((panel) => {
+    panel.classList.toggle("hidden", panel.getAttribute("data-provider-panel") !== provider);
+  });
+}
+
 export default function RegisterPage() {
   const navigate = useNavigate();
   const { setSession } = useAuth();
@@ -14,13 +67,19 @@ export default function RegisterPage() {
   const formRef = useRef({
     name: "",
     email: "",
-    password: ""
+    password: "",
+    cloudProvider: "gcp",
+    awsAccessKey: "",
+    awsSecretKey: "",
+    awsRegion: "",
+    gcpServiceAccountJson: "",
+    gcpFileName: "",
+    azureTenantId: "",
+    azureClientId: "",
+    azureClientSecret: "",
+    azureSubscriptionId: ""
   });
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: ""
-  });
+  const [form, setForm] = useState(formRef.current);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -36,6 +95,17 @@ export default function RegisterPage() {
     syncInputValue(container.querySelector("#name"), form.name);
     syncInputValue(container.querySelector("#email"), form.email);
     syncInputValue(container.querySelector("#password"), form.password);
+    syncSelectValue(container.querySelector("#cloudProvider"), form.cloudProvider);
+    syncInputValue(container.querySelector("#awsAccessKey"), form.awsAccessKey);
+    syncInputValue(container.querySelector("#awsSecretKey"), form.awsSecretKey);
+    syncInputValue(container.querySelector("#awsRegion"), form.awsRegion);
+    syncTextareaValue(container.querySelector("#gcpServiceAccountJson"), form.gcpServiceAccountJson);
+    syncInputValue(container.querySelector("#gcpFileName"), form.gcpFileName);
+    syncInputValue(container.querySelector("#azureTenantId"), form.azureTenantId);
+    syncInputValue(container.querySelector("#azureClientId"), form.azureClientId);
+    syncInputValue(container.querySelector("#azureClientSecret"), form.azureClientSecret);
+    syncInputValue(container.querySelector("#azureSubscriptionId"), form.azureSubscriptionId);
+    toggleProviderPanels(container, form.cloudProvider);
 
     const submitLabel = container.querySelector('button[type="submit"] span');
 
@@ -48,9 +118,17 @@ export default function RegisterPage() {
     setSubmitting(true);
 
     try {
-      const response = await apiClient.post("/auth/register", formRef.current);
+      const payload = {
+        name: formRef.current.name,
+        email: formRef.current.email,
+        password: formRef.current.password,
+        cloudProvider: formRef.current.cloudProvider,
+        cloudConfig: buildCloudConfig(formRef.current)
+      };
+
+      const response = await apiClient.post("/auth/register", payload);
       setSession(response.data);
-      navigate("/onboarding", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       window.alert(extractErrorMessage(error));
     } finally {
@@ -62,13 +140,14 @@ export default function RegisterPage() {
     containerRef.current = container;
 
     const cleanups = [];
-    const nameInput = container.querySelector("#name");
-    const emailInput = container.querySelector("#email");
-    const passwordInput = container.querySelector("#password");
     const formNode = container.querySelector("form");
     const loginLink = findByText(container, "a", "Login");
+    const gcpUploadButton = container.querySelector("#gcpUploadButton");
+    const gcpServiceAccountFile = container.querySelector("#gcpServiceAccountFile");
 
-    const bindInput = (input, key) => {
+    const bindInput = (selector, key, eventName = "input", valueKey = "value") => {
+      const input = container.querySelector(selector);
+
       if (!input) {
         return;
       }
@@ -76,17 +155,45 @@ export default function RegisterPage() {
       const listener = (event) => {
         setForm((current) => ({
           ...current,
-          [key]: event.target.value
+          [key]: event.target[valueKey]
         }));
       };
 
-      input.addEventListener("input", listener);
-      cleanups.push(() => input.removeEventListener("input", listener));
+      input.addEventListener(eventName, listener);
+      cleanups.push(() => input.removeEventListener(eventName, listener));
     };
 
-    bindInput(nameInput, "name");
-    bindInput(emailInput, "email");
-    bindInput(passwordInput, "password");
+    bindInput("#name", "name");
+    bindInput("#email", "email");
+    bindInput("#password", "password");
+    bindInput("#cloudProvider", "cloudProvider", "change");
+    bindInput("#awsAccessKey", "awsAccessKey");
+    bindInput("#awsSecretKey", "awsSecretKey");
+    bindInput("#awsRegion", "awsRegion");
+    bindInput("#gcpServiceAccountJson", "gcpServiceAccountJson");
+    bindInput("#azureTenantId", "azureTenantId");
+    bindInput("#azureClientId", "azureClientId");
+    bindInput("#azureClientSecret", "azureClientSecret");
+    bindInput("#azureSubscriptionId", "azureSubscriptionId");
+
+    const gcpFileListener = async (event) => {
+      const file = event.target.files?.[0];
+
+      if (!file) {
+        return;
+      }
+
+      const text = await file.text();
+      setForm((current) => ({
+        ...current,
+        gcpFileName: file.name,
+        gcpServiceAccountJson: text
+      }));
+      event.target.value = "";
+    };
+
+    gcpServiceAccountFile?.addEventListener("change", gcpFileListener);
+    cleanups.push(() => gcpServiceAccountFile?.removeEventListener("change", gcpFileListener));
 
     const formListener = (event) => {
       event.preventDefault();
@@ -99,6 +206,7 @@ export default function RegisterPage() {
     formNode?.addEventListener("submit", formListener);
     cleanups.push(() => formNode?.removeEventListener("submit", formListener));
     cleanups.push(bindClick(loginLink, () => navigate("/login")));
+    cleanups.push(bindClick(gcpUploadButton, () => gcpServiceAccountFile?.click()));
 
     return () => {
       cleanups.forEach((cleanup) => cleanup());

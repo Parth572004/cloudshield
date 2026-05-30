@@ -29,13 +29,19 @@ function getSeedAccountConfigs() {
       name: process.env.STANDARD_USER_NAME || "Standard User",
       email: String(process.env.STANDARD_USER_EMAIL || "standard@cloudshield.local").trim().toLowerCase(),
       password: process.env.STANDARD_USER_PASSWORD || "CloudShieldUser123!",
-      accountType: "standard"
+      accountType: "standard",
+      cloudProvider: null,
+      cloudConnected: false,
+      cloudConnectionMode: null
     },
     {
       name: process.env.DEMO_USER_NAME || "CloudShield Demo",
       email: String(process.env.DEMO_USER_EMAIL || "demo@cloudshield.local").trim().toLowerCase(),
       password: process.env.DEMO_USER_PASSWORD || "CloudShieldDemo123!",
-      accountType: "demo"
+      accountType: "demo",
+      cloudProvider: "gcp",
+      cloudConnected: true,
+      cloudConnectionMode: "demo"
     }
   ];
 }

@@ -1,10 +1,11 @@
 const express = require("express");
 const { body } = require("express-validator");
-const { createPolicy, listPolicies } = require("../controllers/policyController");
+const { createPolicy, listPolicies, uploadPolicy } = require("../controllers/policyController");
 
 const router = express.Router();
 
 router.get("/", listPolicies);
+router.post("/upload", uploadPolicy);
 router.post(
   "/",
   [
@@ -29,8 +30,8 @@ router.post(
     body("action").trim().notEmpty().withMessage("action is required."),
     body("severity")
       .trim()
-      .isIn(["critical", "warning"])
-      .withMessage("severity must be critical or warning."),
+      .isIn(["critical", "high", "medium", "low", "warning"])
+      .withMessage("severity must be critical, high, medium, low, or warning."),
     body("condition").isObject().withMessage("condition must be a JSON object.")
   ],
   createPolicy

@@ -56,15 +56,20 @@ function normalizeEmail(email = "") {
   return String(email).trim().toLowerCase();
 }
 
-function defaultSettings(userId, accountType = "standard", includeId = true) {
+function defaultSettings(userId, accountOrUser = "standard", includeId = true) {
+  const accountType = typeof accountOrUser === "string" ? accountOrUser : accountOrUser?.accountType || "standard";
   const isDemo = accountType === "demo";
+  const selectedCloudProvider =
+    typeof accountOrUser === "object" && accountOrUser?.cloudProvider
+      ? accountOrUser.cloudProvider
+      : "gcp";
   const settings = {
     userId,
     autoHealEnabled: true,
     realTimeAlerting: true,
     extendedAuditLogs: isDemo,
-    selectedCloudProvider: "gcp",
-    onboardingComplete: isDemo,
+    selectedCloudProvider,
+    onboardingComplete: isDemo || Boolean(accountOrUser?.cloudConnected),
     organizationDomain: isDemo
       ? "https://cloudshield.io/org/demo-command-center"
       : "https://cloudshield.io/org/connect-your-cloud",
@@ -106,7 +111,12 @@ async function upsertSeedUser(account) {
     email: normalizeEmail(account.email),
     passwordHash: await bcrypt.hash(account.password, 10),
     accountType: account.accountType,
-    seeded: true
+    seeded: true,
+    cloudProvider: account.cloudProvider || null,
+    cloudConfigEncrypted: account.cloudConfigEncrypted || null,
+    cloudConnected: Boolean(account.cloudConnected),
+    cloudConnectedAt: account.cloudConnected ? new Date() : null,
+    cloudConnectionMode: account.cloudConnectionMode || null
   };
 
   if (isMongoConnected()) {
@@ -154,7 +164,7 @@ async function ensureSettingsForUser(user) {
       return existingSettings;
     }
 
-    const settings = await Setting.create(defaultSettings(userId, user.accountType, false));
+    const settings = await Setting.create(defaultSettings(userId, user, false));
     return normalizeDoc(settings);
   }
 
@@ -164,7 +174,7 @@ async function ensureSettingsForUser(user) {
     return clone(memoryStore.settings[existingIndex]);
   }
 
-  const settings = defaultSettings(userId, user.accountType);
+  const settings = defaultSettings(userId, user);
   memoryStore.settings.push(settings);
   return clone(settings);
 }
@@ -189,7 +199,12 @@ async function createUser(payload) {
     ...payload,
     email: normalizeEmail(payload.email),
     accountType: payload.accountType || "standard",
-    seeded: Boolean(payload.seeded)
+    seeded: Boolean(payload.seeded),
+    cloudProvider: payload.cloudProvider || null,
+    cloudConfigEncrypted: payload.cloudConfigEncrypted || null,
+    cloudConnected: Boolean(payload.cloudConnected),
+    cloudConnectedAt: payload.cloudConnected ? payload.cloudConnectedAt || new Date().toISOString() : null,
+    cloudConnectionMode: payload.cloudConnectionMode || null
   };
 
   if (isMongoConnected()) {
@@ -228,14 +243,84 @@ async function findUserById(id) {
   return clone(user);
 }
 
-async function getPolicies() {
+async function updateUser(userId, updates = {}) {
+  const nextUpdates = {
+    ...updates,
+    updatedAt: new Date().toISOString()
+  };
+
+  if (Object.prototype.hasOwnProperty.call(nextUpdates, "email")) {
+    nextUpdates.email = normalizeEmail(nextUpdates.email);
+  }
+
+  if (isMongoConnected()) {
+    return User.findByIdAndUpdate(
+      userId,
+      {
+        $set: nextUpdates
+      },
+      {
+        new: true
+      }
+    ).lean();
+  }
+
+  const existingIndex = memoryStore.users.findIndex((entry) => entry._id === userId);
+
+  if (existingIndex < 0) {
+    return null;
+  }
+
+  memoryStore.users[existingIndex] = {
+    ...memoryStore.users[existingIndex],
+    ...nextUpdates
+  };
+
+  return clone(memoryStore.users[existingIndex]);
+}
+
+function sortPoliciesForUser(policies, userId) {
+  return policies.sort((left, right) => {
+    const leftOwned = userId && String(left.createdBy) === String(userId);
+    const rightOwned = userId && String(right.createdBy) === String(userId);
+
+    if (leftOwned !== rightOwned) {
+      return leftOwned ? -1 : 1;
+    }
+
+    return new Date(right.createdAt || 0).getTime() - new Date(left.createdAt || 0).getTime();
+  });
+}
+
+async function getPolicies(userId) {
   await ensurePolicyDefaults();
 
   if (isMongoConnected()) {
-    return Policy.find({ active: true }).sort({ createdAt: -1 }).lean();
+    const filters = {
+      active: true
+    };
+
+    if (userId) {
+      filters.createdBy = { $in: [String(userId), "system"] };
+    }
+
+    const policies = await Policy.find(filters).lean();
+    return sortPoliciesForUser(policies, userId);
   }
 
-  return clone(memoryStore.policies.filter((policy) => policy.active !== false));
+  const policies = memoryStore.policies.filter((policy) => {
+    if (policy.active === false) {
+      return false;
+    }
+
+    if (!userId) {
+      return true;
+    }
+
+    return String(policy.createdBy) === String(userId) || policy.createdBy === "system";
+  });
+
+  return clone(sortPoliciesForUser(policies, userId));
 }
 
 async function createPolicy(payload) {
@@ -262,7 +347,7 @@ async function getSettings(userId) {
 
     if (!settings) {
       const user = await findUserById(userId);
-      settings = await Setting.create(defaultSettings(userId, user?.accountType, false));
+      settings = await Setting.create(defaultSettings(userId, user, false));
       return normalizeDoc(settings);
     }
 
@@ -273,7 +358,7 @@ async function getSettings(userId) {
 
   if (!settings) {
     const user = await findUserById(userId);
-    settings = defaultSettings(userId, user?.accountType);
+    settings = defaultSettings(userId, user);
     memoryStore.settings.push(settings);
   }
 
@@ -378,6 +463,7 @@ module.exports = {
   getLogs,
   getPolicies,
   getSettings,
+  updateUser,
   saveScanRun,
   saveSettings
 };

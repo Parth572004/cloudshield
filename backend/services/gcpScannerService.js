@@ -1,7 +1,11 @@
 const fs = require("fs");
 const { Storage } = require("@google-cloud/storage");
 
-function hasCredentials() {
+function hasCredentials(options = {}) {
+  if (options.serviceAccount && typeof options.serviceAccount === "object") {
+    return true;
+  }
+
   const credentialsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
   return Boolean(credentialsPath && fs.existsSync(credentialsPath));
 }
@@ -72,8 +76,8 @@ async function bucketAccessSummary(bucket) {
   };
 }
 
-async function scanGCPResources() {
-  if (!hasCredentials()) {
+async function scanGCPResources(options = {}) {
+  if (!hasCredentials(options)) {
     return {
       mode: "demo",
       resources: mockResources()
@@ -81,8 +85,10 @@ async function scanGCPResources() {
   }
 
   try {
+    const serviceAccount = options.serviceAccount || null;
     const storage = new Storage({
-      projectId: process.env.GCP_PROJECT_ID || undefined
+      projectId: serviceAccount?.project_id || process.env.GCP_PROJECT_ID || undefined,
+      credentials: serviceAccount || undefined
     });
     const [buckets] = await storage.getBuckets();
     const resources = [];

@@ -1,10 +1,17 @@
 const { randomUUID } = require("crypto");
 const store = require("./storeService");
 const { logEvent } = require("./logService");
-const { scanGCPResources } = require("./gcpScannerService");
 const { autoHealViolation } = require("./autoHealService");
 const { computeRiskScore, evaluatePolicies } = require("./policyEngineService");
 const { getAdminPhoneRecipients, sendCriticalAlertSms } = require("./notificationService");
+const {
+  PROVIDER_LABELS,
+  decryptCloudConfig,
+  normalizeCloudProvider,
+  scanAWS,
+  scanAzure,
+  scanGCP
+} = require("./cloudService");
 
 const activeScanSessions = new Map();
 
@@ -110,8 +117,11 @@ function buildOverview(scanRun, policies, logs) {
   const openViolations = scanRun.violations.filter((violation) => violation.status !== "resolved");
   const criticalViolations = openViolations.filter((violation) => violation.severity === "critical").length;
   const disconnected = scanRun.mode === "disconnected";
+  const awaitingScan = scanRun.mode === "ready";
   const complianceScore = disconnected
     ? 0
+    : awaitingScan
+      ? 0
     : Math.max(
         0,
         Math.round(((scanRun.resources.length - openViolations.length) / Math.max(scanRun.resources.length, 1)) * 100)
@@ -123,12 +133,60 @@ function buildOverview(scanRun, policies, logs) {
     criticalThreats: criticalViolations,
     autoHealedActions: scanRun.healedActions.length,
     complianceScore,
-    systemStatus: disconnected ? "Not Connected" : criticalViolations ? "Critical" : openViolations.length ? "Monitored" : "Secure",
+    systemStatus: disconnected
+      ? "Not Connected"
+      : awaitingScan
+        ? "Awaiting Scan"
+        : criticalViolations
+          ? "Critical"
+          : openViolations.length
+            ? "Monitored"
+            : "Secure",
     lastScanAt: scanRun.completedAt,
     mode: scanRun.mode,
     policyCount: policies.length,
     recentLogCount: logs.length
   };
+}
+
+async function getUserScanContext(userId) {
+  const [user, settings] = await Promise.all([store.findUserById(userId), store.getSettings(userId)]);
+  const provider = normalizeCloudProvider(user?.cloudProvider || settings?.selectedCloudProvider || "");
+
+  return {
+    user,
+    settings,
+    provider,
+    providerLabel: provider ? PROVIDER_LABELS[provider] || provider.toUpperCase() : "Cloud",
+    cloudConfig: decryptCloudConfig(user?.cloudConfigEncrypted)
+  };
+}
+
+function hasConnectedCloud(context) {
+  return Boolean(context?.user?.cloudConnected) || context?.user?.accountType === "demo";
+}
+
+async function scanResourcesForContext(context) {
+  if (!context?.provider) {
+    return {
+      mode: context?.user?.accountType === "demo" ? "demo" : "disconnected",
+      resources: fallbackDemoResources()
+    };
+  }
+
+  if (context.provider === "aws") {
+    return scanAWS(context.cloudConfig);
+  }
+
+  if (context.provider === "azure") {
+    return scanAzure(context.cloudConfig);
+  }
+
+  return scanGCP(context.cloudConfig);
+}
+
+function shouldAutoHealViolation(violation, settings) {
+  return settings?.autoHealEnabled !== false && violation.shouldHeal;
 }
 
 function fallbackDemoResources() {
@@ -180,7 +238,7 @@ function fallbackDemoResources() {
   ];
 }
 
-function buildSessionShell(userId) {
+function buildSessionShell(userId, context = {}) {
   const startedAt = nowIso();
 
   return {
@@ -192,7 +250,7 @@ function buildSessionShell(userId) {
     error: null,
     progress: {
       phase: "initializing",
-      message: "Booting demo scanner",
+      message: `Booting ${context.providerLabel || "Cloud"} scanner`,
       step: 0,
       totalSteps: 1,
       updatedAt: startedAt
@@ -200,7 +258,7 @@ function buildSessionShell(userId) {
     scan: {
       startedAt,
       completedAt: startedAt,
-      mode: "demo",
+      mode: context.provider || "demo",
       resources: [],
       violations: [],
       healedActions: [],
@@ -334,7 +392,7 @@ function buildDemoScenario(scanOutputResources, policies) {
   
   const discoveryOrder = [
     ...warningResources,
-    ...resources.filter((r) => !warningResources.find(w => w.resourceId === r.id) && r.id !== criticalResourceId),
+    ...resources.filter((resource) => !warningResources.find((entry) => entry.id === resource.id) && resource.id !== criticalResourceId),
     ...resources.filter((resource) => resource.id === criticalResourceId)
   ];
 
@@ -447,6 +505,24 @@ async function writeCriticalNotificationLog(userId, violation) {
   }
 }
 
+async function logPolicyTriggered(userId, violation) {
+  await logEvent({
+    userId,
+    category: "policy",
+    level: violation.severity === "critical" ? "critical" : "warning",
+    message: `Policy Triggered: ${violation.policyName}`,
+    metadata: {
+      resource: violation.resourceName,
+      policyName: violation.policyName,
+      action: violation.action,
+      severity: violation.severity,
+      threshold: violation.threshold,
+      provider: violation.provider,
+      riskScore: violation.riskScore
+    }
+  });
+}
+
 function buildFinalDemoResources(baseResources, violations, healedActions) {
   return baseResources.map((resource) => {
     const violation = violations.find((entry) => entry.resourceId === resource.id && entry.status !== "resolved");
@@ -501,6 +577,8 @@ async function runDisconnectedScan({ userId }) {
 }
 
 async function runDemoScan({ userId }) {
+  const context = await getUserScanContext(userId);
+
   await logEvent({
     userId,
     category: "scan",
@@ -512,36 +590,26 @@ async function runDemoScan({ userId }) {
   });
 
   const scanStartedAt = nowIso();
-  const scanOutput = await scanGCPResources();
+  const scanOutput = await scanResourcesForContext(context);
 
   if (scanOutput.error) {
     await logEvent({
       userId,
       category: "scan",
       level: "warning",
-      message: "live GCP scan unavailable, switched to demo mode",
+      message: `${context.providerLabel} scan fallback engaged`,
       metadata: {
         reason: scanOutput.error
       }
     });
   }
 
-  const policies = await store.getPolicies();
+  const policies = await store.getPolicies(userId);
   const scenario = buildDemoScenario(scanOutput.resources, policies);
   const healedActions = [];
 
   for (const violation of scenario.violations) {
-    await logEvent({
-      userId,
-      category: "policy",
-      level: violation.severity,
-      message: `${violation.severity} violation detected`,
-      metadata: {
-        resource: violation.resourceName,
-        policyName: violation.policyName,
-        riskScore: violation.riskScore
-      }
-    });
+    await logPolicyTriggered(userId, violation);
 
     if (violation.severity === "critical") {
       await logEvent({
@@ -558,8 +626,8 @@ async function runDemoScan({ userId }) {
       await writeCriticalNotificationLog(userId, violation);
     }
 
-    if (violation.shouldHeal) {
-      const result = await autoHealViolation(violation);
+    if (shouldAutoHealViolation(violation, context.settings)) {
+      const result = await autoHealViolation(violation, scanOutput.mode === "live" ? context.cloudConfig || {} : {});
       if (result.success) {
         violation.status = "resolved";
         violation.autoHealed = true;
@@ -628,9 +696,11 @@ async function executeLiveDemoScan(userId, sessionId) {
   }
 
   try {
+    const context = await getUserScanContext(userId);
+
     setSessionProgress(session, {
       phase: "initializing",
-      message: "Attaching demo scanner to the CloudShield control plane",
+      message: `Attaching ${context.providerLabel} scanner to the CloudShield control plane`,
       step: 1,
       totalSteps: 8
     });
@@ -647,20 +717,32 @@ async function executeLiveDemoScan(userId, sessionId) {
 
     await sleep(randomBetween(350, 550));
 
-    const scanOutput = await scanGCPResources();
+    const scanOutput = await scanResourcesForContext(context);
 
     session.scan.mode = scanOutput.mode;
     touchSession(session);
 
-    const policies = await store.getPolicies();
+    if (scanOutput.error) {
+      await logEvent({
+        userId,
+        category: "scan",
+        level: "warning",
+        message: `${context.providerLabel} scan fallback engaged`,
+        metadata: {
+          reason: scanOutput.error
+        }
+      });
+    }
+
+    const policies = await store.getPolicies(userId);
     const scenario = buildDemoScenario(scanOutput.resources, policies);
-    
+
     const violationByResourceId = new Map();
-    scenario.violations.forEach(v => {
-      if (!violationByResourceId.has(v.resourceId)) {
-        violationByResourceId.set(v.resourceId, []);
+    scenario.violations.forEach((violation) => {
+      if (!violationByResourceId.has(violation.resourceId)) {
+        violationByResourceId.set(violation.resourceId, []);
       }
-      violationByResourceId.get(v.resourceId).push(v);
+      violationByResourceId.get(violation.resourceId).push(violation);
     });
 
     const totalSteps = scenario.discoveryOrder.length + scenario.violations.length + 2;
@@ -668,7 +750,7 @@ async function executeLiveDemoScan(userId, sessionId) {
 
     setSessionProgress(session, {
       phase: "enumerating",
-      message: "Enumerating GCP storage resources",
+      message: `Enumerating ${context.providerLabel} resources`,
       step,
       totalSteps
     });
@@ -709,17 +791,7 @@ async function executeLiveDemoScan(userId, sessionId) {
           totalSteps
         });
 
-        await logEvent({
-          userId,
-          category: "policy",
-          level: violation.severity,
-          message: `${violation.severity} violation detected`,
-          metadata: {
-            resource: violation.resourceName,
-            policyName: violation.policyName,
-            riskScore: violation.riskScore
-          }
-        });
+        await logPolicyTriggered(userId, violation);
 
         if (violation.severity === "critical") {
           await logEvent({
@@ -736,7 +808,7 @@ async function executeLiveDemoScan(userId, sessionId) {
           await writeCriticalNotificationLog(userId, violation);
         }
 
-        if (violation.shouldHeal) {
+        if (shouldAutoHealViolation(violation, context.settings)) {
           setSessionProgress(session, {
             phase: "auto-heal",
             message: `Auto-heal engaged for ${violation.resourceName}`,
@@ -756,7 +828,7 @@ async function executeLiveDemoScan(userId, sessionId) {
           });
 
           await sleep(randomBetween(700, 1100));
-          const result = await autoHealViolation(violation);
+          const result = await autoHealViolation(violation, scanOutput.mode === "live" ? context.cloudConfig || {} : {});
 
           if (result.success) {
             resolveViolationInSession(session, violation, result);
@@ -830,10 +902,19 @@ async function executeLiveDemoScan(userId, sessionId) {
 }
 
 async function startScan({ userId }) {
-  const user = await store.findUserById(userId);
+  const context = await getUserScanContext(userId);
+  const user = context.user;
 
   if (!user) {
     throw new Error("User not found");
+  }
+
+  if (!hasConnectedCloud(context)) {
+    return {
+      started: false,
+      session: null,
+      scan: await runDisconnectedScan({ userId })
+    };
   }
 
   const existingSession = activeScanSessions.get(userId);
@@ -845,7 +926,7 @@ async function startScan({ userId }) {
     };
   }
 
-  const session = buildSessionShell(userId);
+  const session = buildSessionShell(userId, context);
   activeScanSessions.set(userId, session);
 
   executeLiveDemoScan(userId, session.id).catch(() => {});
@@ -883,8 +964,17 @@ async function getLatestScan(userId) {
     return latestScan;
   }
 
-  const user = await store.findUserById(userId);
-  return runDemoScan({ userId });
+  const context = await getUserScanContext(userId);
+
+  if (context.user?.accountType === "demo") {
+    return runDemoScan({ userId });
+  }
+
+  if (!hasConnectedCloud(context)) {
+    return buildEmptyScan({ userId, mode: "disconnected" });
+  }
+
+  return buildEmptyScan({ userId, mode: "ready" });
 }
 
 module.exports = {

@@ -181,37 +181,85 @@ cd cloudshield
 
 ---
 
-### 2. Setup Backend
+### 2. Prepare environment
 
 ```bash
-cd backend
-npm install
-npm run dev
+cp .env.example .env
 ```
 
----
+Update `.env` as needed, but keep these set if you want the app to work properly without breaking demo mode:
 
-### 3. Setup Frontend
+* `JWT_SECRET`
+* `CLOUD_CONFIG_SECRET`
+* Seeded user credentials if you want local demo and standard login shortcuts
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
+MongoDB is optional. If `MONGO_URI` is not available or Mongo is not running, the backend safely falls back to in-memory mode.
 
 ## 🔑 Environment Variables
 
 Create a `.env` file using `.env.example`
 
 ```env
-PORT=
 MONGO_URI=
 JWT_SECRET=
-GEMINI_API_KEY=
+CLOUD_CONFIG_SECRET=
 GCP_PROJECT_ID=
 ```
+
+---
+
+## ▶️ Safe Startup
+
+Use the root workspace commands only. Do not start backend and frontend from separate outdated commands.
+
+### 1. From the repo root
+
+```bash
+cd /home/admin/CloudShield
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Make sure ports are free
+
+Before starting, ensure nothing else is already using:
+
+* `3000` for the frontend
+* `5000` for the backend
+
+If an older session is running, stop it with `Ctrl+C`.
+
+### 4. Start the full app
+
+```bash
+npm start
+```
+
+### 5. Wait for both services
+
+Expected startup:
+
+* Frontend: `http://localhost:3000`
+* Backend: `http://localhost:5000`
+
+### 6. Stop cleanly
+
+Use:
+
+```bash
+Ctrl+C
+```
+
+### Notes
+
+* If MongoDB is not running, the app still works in in-memory mode.
+* `GCP` supports a real scanner path when valid credentials are provided.
+* `AWS` and `Azure` currently use mock scanner flows so the UI and scan pipeline still work end-to-end.
+* Standard users with no cloud attached should use the dashboard/settings "Connect Cloud" flow before scanning.
 
 ---
 
@@ -243,7 +291,8 @@ With CloudShield:
 
 ## 🚀 Future Scope
 
-* Multi-cloud support (AWS + Azure + GCP)
+* Live AWS scanner integration
+* Live Azure scanner integration
 * SIEM integration
 * Natural language policy creation
 * Predictive threat detection
@@ -266,4 +315,3 @@ It builds a system that **understands, enforces, and fixes security automaticall
 > "Hackers don’t break in anymore — they find what’s already open."
 
 ---
-

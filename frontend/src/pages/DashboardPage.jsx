@@ -7,6 +7,34 @@ import { renderRecentActivity } from "../utils/renderers";
 import { applyUserIdentity, bindClick, bindNavigation, extractErrorMessage } from "../utils/ui";
 import dashboardTemplate from "../../../CloudShield frontend/dashboard/code.html?raw";
 
+function providerBadge(user) {
+  if (!user?.cloudConnected || !user?.cloudProvider) {
+    return {
+      label: "No Cloud Connected",
+      className: "bg-error-container/20 text-error border border-error/20"
+    };
+  }
+
+  if (user.cloudProvider === "aws") {
+    return {
+      label: "AWS Connected",
+      className: "bg-[#FF9900]/10 text-[#FF9900] border border-[#FF9900]/20"
+    };
+  }
+
+  if (user.cloudProvider === "azure") {
+    return {
+      label: "Azure Connected",
+      className: "bg-[#0078D4]/10 text-[#0078D4] border border-[#0078D4]/20"
+    };
+  }
+
+  return {
+    label: "GCP Connected",
+    className: "bg-[#4285F4]/10 text-[#4285F4] border border-[#4285F4]/20"
+  };
+}
+
 export default function DashboardPage() {
   const navigate = useNavigate();
   const { logout, user } = useAuth();
@@ -17,6 +45,7 @@ export default function DashboardPage() {
   const [session, setSession] = useState(null);
   const [scanLoading, setScanLoading] = useState(false);
   const sessionRunning = session?.status === "running";
+  const cloudConnected = Boolean(user?.cloudConnected) || user?.accountType === "demo";
 
   // Request notification permission on mount
   useEffect(() => {
@@ -93,11 +122,28 @@ export default function DashboardPage() {
     }
 
     const statusPill = container.querySelector("section.mb-12 .font-label.text-xs");
+    const statusContainer = statusPill?.parentElement;
+    const badge = providerBadge(user);
+
+    if (statusContainer) {
+      let providerPill = container.querySelector("#dashboard-provider-badge");
+
+      if (!providerPill) {
+        providerPill = document.createElement("span");
+        providerPill.id = "dashboard-provider-badge";
+        statusContainer.appendChild(providerPill);
+      }
+
+      providerPill.className = `font-label text-xs uppercase tracking-widest font-bold px-3 py-2 rounded-full inline-flex items-center ${badge.className}`;
+      providerPill.textContent = badge.label;
+    }
 
     if (statusPill) {
-      statusPill.textContent = sessionRunning
-        ? "SYSTEM STATUS: LIVE DEMO SESSION"
-        : `SYSTEM STATUS: ${overview.mode === "demo" ? "DEMO MODE" : overview.systemStatus.toUpperCase()}`;
+      statusPill.textContent = !cloudConnected
+        ? "SYSTEM STATUS: CONNECT CLOUD"
+        : sessionRunning
+          ? "SYSTEM STATUS: LIVE DEMO SESSION"
+          : `SYSTEM STATUS: ${overview.mode === "demo" ? "DEMO MODE" : overview.systemStatus.toUpperCase()}`;
     }
 
     const pipelineNote = Array.from(container.querySelectorAll("p.text-xs.text-on-surface-variant")).find((node) =>
@@ -105,11 +151,13 @@ export default function DashboardPage() {
     );
 
     if (pipelineNote) {
-      pipelineNote.textContent = sessionRunning
-        ? session?.progress?.message || "Demo scanner is profiling resources and streaming alerts."
-        : violations[0]
-          ? `${violations[0].description}. ${violations[0].autoHealed ? "Auto-heal completed." : "Awaiting manual review."}`
-          : "No active policy violations detected in the latest scan.";
+      pipelineNote.textContent = !cloudConnected
+        ? "Connect AWS, GCP, or Azure credentials to start policy-aware scans and auto-heal workflows."
+        : sessionRunning
+          ? session?.progress?.message || "Demo scanner is profiling resources and streaming alerts."
+          : violations[0]
+            ? `${violations[0].description}. ${violations[0].autoHealed ? "Auto-heal completed." : "Awaiting manual review."}`
+            : "No active policy violations detected in the latest scan.";
     }
 
     const activityColumn = Array.from(container.querySelectorAll("div.space-y-6")).find((node) =>
@@ -121,12 +169,29 @@ export default function DashboardPage() {
     }
 
     const quickScanButton = Array.from(container.querySelectorAll("button")).find((button) =>
-      button.textContent.includes("QUICK SCAN") || button.textContent.includes("SCAN RUNNING")
+      button.textContent.includes("QUICK SCAN") ||
+      button.textContent.includes("SCAN RUNNING") ||
+      button.textContent.includes("OPEN SETTINGS")
+    );
+    const reportButton = Array.from(container.querySelectorAll("button")).find((button) =>
+      button.textContent.includes("GENERATE REPORT") || button.textContent.includes("CONNECT CLOUD")
     );
 
     if (quickScanButton) {
-      quickScanButton.textContent = sessionRunning || scanLoading ? "SCAN RUNNING..." : "QUICK SCAN";
-      quickScanButton.title = sessionRunning ? "Open live demo logs" : "Start live demo scan";
+      quickScanButton.textContent = !cloudConnected
+        ? "OPEN SETTINGS"
+        : sessionRunning || scanLoading
+          ? "SCAN RUNNING..."
+          : "QUICK SCAN";
+      quickScanButton.title = !cloudConnected
+        ? "Connect a cloud provider before scanning"
+        : sessionRunning
+          ? "Open live demo logs"
+          : "Start live demo scan";
+    }
+
+    if (reportButton) {
+      reportButton.textContent = cloudConnected ? "GENERATE REPORT" : "CONNECT CLOUD";
     }
 
     const viewLogsButton = Array.from(container.querySelectorAll("button")).find((button) =>
@@ -139,6 +204,11 @@ export default function DashboardPage() {
   }, [overview, recentLogs, scanLoading, session, sessionRunning, user, violations]);
 
   async function runScan() {
+    if (!cloudConnected) {
+      navigate("/settings");
+      return;
+    }
+
     if (sessionRunning) {
       navigate("/logs");
       return;
@@ -190,7 +260,7 @@ export default function DashboardPage() {
     );
 
     cleanups.push(bindClick(quickScanButton, runScan));
-    cleanups.push(bindClick(reportButton, () => navigate("/logs")));
+    cleanups.push(bindClick(reportButton, () => navigate(cloudConnected ? "/logs" : "/settings")));
     cleanups.push(bindClick(viewLogsButton, () => navigate("/logs")));
     cleanups.push(bindClick(fabButton, () => navigate("/policies")));
 

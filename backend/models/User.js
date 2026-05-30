@@ -26,6 +26,26 @@ const userSchema = new mongoose.Schema(
     seeded: {
       type: Boolean,
       default: false
+    },
+    cloudProvider: {
+      type: String,
+      trim: true,
+      lowercase: true
+    },
+    cloudConfigEncrypted: {
+      type: String
+    },
+    cloudConnected: {
+      type: Boolean,
+      default: false
+    },
+    cloudConnectedAt: {
+      type: Date
+    },
+    cloudConnectionMode: {
+      type: String,
+      trim: true,
+      lowercase: true
     }
   },
   {

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudShield Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#544432",
+                        "primary": "#d2bbff",
+                        "inverse-on-surface": "#303036",
+                        "tertiary-fixed": "#e8ddff",
+                        "on-primary-fixed": "#25005a",
+                        "outline-variant": "#4a4455",
+                        "primary-container": "#7c3aed",
+                        "on-primary": "#3f008e",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed-variant": "#4f319c",
+                        "surface-container-highest": "#35343a",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface": "#131318",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#21005e",
+                        "outline": "#958da1",
+                        "inverse-primary": "#732ee4",
+                        "surface-container": "#1f1f25",
+                        "surface-dim": "#131318",
+                        "on-secondary-fixed": "#25190a",
+                        "on-background": "#e4e1e9",
+                        "tertiary-container": "#6f54bf",
+                        "surface-container-lowest": "#0e0e13",
+                        "surface-bright": "#39383e",
+                        "secondary-container": "#564634",
+                        "tertiary": "#cebdff",
+                        "surface-variant": "#35343a",
+                        "primary-fixed": "#eaddff",
+                        "inverse-surface": "#e4e1e9",
+                        "on-tertiary-container": "#ebe1ff",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#cbb59d",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary": "#3c2e1d",
+                        "on-surface-variant": "#ccc3d8",
+                        "surface-container-low": "#1b1b20",
+                        "secondary-fixed": "#f7dec5",
+                        "secondary-fixed-dim": "#dac3ab",
+                        "surface-tint": "#d2bbff",
+                        "tertiary-fixed-dim": "#cebdff",
+                        "on-tertiary": "#381385",
+                        "on-primary-container": "#ede0ff",
+                        "background": "#131318",
+                        "secondary": "#dac3ab",
+                        "on-surface": "#e4e1e9"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(27, 27, 32, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(74, 68, 85, 0.1);
+        }
+        .pulse-glow {
+            box-shadow: 0 0 12px rgba(210, 187, 255, 0.5);
+        }
+        .pipeline-line {
+            background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+            height: 1px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
+<!-- SideNavBar (Predicted Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#131318]/70 backdrop-blur-3xl shadow-[24px_0_48px_rgba(0,0,0,0.4)] z-50 flex flex-col p-4 space-y-2 font-['Manrope'] antialiased tracking-tight">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#D2BBFF]">CloudShield</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/60">Secure SaaS</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Navigation Logic: Dashboard is current -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#D2BBFF] bg-[#7C3AED]/20 rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.4)] border-r-2 border-[#7C3AED]" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dns">dns</span>
+<span class="font-medium text-sm">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-medium text-sm">Policies</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-medium text-sm">Alerts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-medium text-sm">Auto-Heal Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="pt-4 mt-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-medium text-sm">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Predicted Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-[#131318]/70 backdrop-blur-[32px] border-b border-[#4A4455]/10 flex justify-between items-center px-8 font-['Manrope'] text-sm font-medium">
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant font-medium">Overview</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-bold">Dashboard</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#CCC3D8] group-hover:text-[#D2BBFF] transition-all" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full pulse-glow"></span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/20">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Alex Chen</p>
+<p class="text-[10px] text-on-surface-variant">Security Lead</p>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-primary/20" data-alt="Close up portrait of a professional man in a tech office setting with soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC27PobO0j_R7peWqVXDDRhuQEhi26RBHUbALzFyRnvMfBhN1-IEXSilKdTEg0IsuTHDPZF91phLRvK4f5K8FvVG8sK7SnXl-AAK8hnzh64WsZBdCIqJsU3px4tjQPgfJLvBXIKSKDxysMihrF6iImla0bMdcQZ5iHSCse_9weZ4vIitTts_-O782AVkmKEvMxz95kW__Gl0ZieLuz0lMzrzPEa1goTR-fYAuMNEcya6jEIhCkhDZSmim9WQ1UNvUiGdqOG3-AlvzC5"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12 min-h-screen">
+<!-- Hero Section -->
+<section class="mb-12 relative overflow-hidden p-12 rounded-xl bg-surface-container-low border border-outline-variant/5">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-container/10 blur-[120px] rounded-full"></div>
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-end gap-8">
+<div>
+<h2 class="font-headline text-5xl font-extrabold tracking-tighter text-on-surface mb-2">Dashboard</h2>
+<div class="flex items-center gap-3 py-2 px-4 bg-surface-container-lowest rounded-full border border-primary/10 inline-flex">
+<span class="w-3 h-3 bg-[#10b981] rounded-full pulse-glow"></span>
+<span class="font-label text-xs uppercase tracking-widest font-bold text-[#10b981]">System Status: Secure</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-gradient-to-br from-primary-container to-secondary-container px-6 py-3 rounded-lg font-label font-bold text-sm text-on-primary shadow-lg shadow-primary-container/20 transition-transform active:scale-95">
+                        GENERATE REPORT
+                    </button>
+<button class="bg-surface-container-highest border border-outline-variant/20 px-6 py-3 rounded-lg font-label font-bold text-sm text-on-surface transition-all hover:bg-surface-bright active:scale-95">
+                        QUICK SCAN
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Key Metrics -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="glass-panel p-8 rounded-xl relative group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-surface-container-highest rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="cloud_done">cloud_done</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">LIVE</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Resources Scanned</p>
+<h3 class="font-headline text-4xl font-extrabold text-on-surface mb-2">12,842</h3>
+<div class="flex items-center gap-2 text-xs text-[#10b981]">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>12% from last hour</span>
+</div>
+</div>
+<div class="glass-panel p-8 rounded-xl relative group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-surface-container-highest rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="security_update_warning">security_update_warning</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">CRITICAL</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Active Threats</p>
+<h3 class="font-headline text-4xl font-extrabold text-on-surface mb-2">03</h3>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+<span>No change</span>
+</div>
+</div>
+<div class="glass-panel p-8 rounded-xl relative group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-surface-container-highest rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="auto_fix_high">auto_fix_high</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">AUTOMATED</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Auto-Healed Actions</p>
+<h3 class="font-headline text-4xl font-extrabold text-on-surface mb-2">491</h3>
+<div class="flex items-center gap-2 text-xs text-[#10b981]">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+24 today</span>
+</div>
+</div>
+</section>
+<!-- Main Layout Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Central Pipeline Visualization (8/12 width) -->
+<section class="lg:col-span-8 space-y-8">
+<div class="glass-panel p-10 rounded-xl">
+<div class="flex justify-between items-center mb-16">
+<h4 class="font-headline text-xl font-bold">Defense Pipeline</h4>
+<button class="text-primary text-xs font-bold font-label flex items-center gap-2 hover:underline">
+                            CONFIGURE FLOW
+                            <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="relative flex justify-between items-center max-w-4xl mx-auto">
+<!-- Connecting Line Background -->
+<div class="absolute top-1/2 left-0 right-0 h-px bg-outline-variant/20 -translate-y-1/2 z-0"></div>
+<!-- Pipeline Nodes -->
+<div class="relative z-10 flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center text-on-surface-variant group-hover:border-primary/50 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="cloud">cloud</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-tighter font-bold">Cloud</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center text-on-surface-variant group-hover:border-primary/50 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="radar">radar</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-tighter font-bold">Scanner</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center text-on-surface-variant group-hover:border-primary/50 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="rule">rule</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-tighter font-bold">Rule Engine</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center text-on-surface-variant group-hover:border-primary/50 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="gpp_maybe">gpp_maybe</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-tighter font-bold">Risk</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4 group">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-lg shadow-primary-container/30">
+<span class="material-symbols-outlined text-3xl" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-tighter font-bold text-primary">Auto-Heal</span>
+</div>
+</div>
+<div class="mt-20 p-6 rounded-lg bg-surface-container-lowest border border-outline-variant/10">
+<div class="flex gap-4">
+<div class="p-2 bg-primary/10 rounded-md">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="info">info</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-on-surface">Auto-Heal Protocol Active</h5>
+<p class="text-xs text-on-surface-variant mt-1">Scanner detected misconfigured S3 bucket in us-east-1. Access levels normalized automatically via IAM-Policy-042.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity Panel (4/12 width) -->
+<section class="lg:col-span-4">
+<div class="glass-panel p-8 rounded-xl h-full">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-headline text-lg font-bold">Recent Activity</h4>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface" data-icon="more_vert">more_vert</span>
+</div>
+<div class="space-y-6">
+<!-- Log Item 1 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+<div class="w-px flex-1 bg-outline-variant/20 my-1"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Policy Update Applied</p>
+<p class="text-[10px] text-on-surface-variant mt-1">12:45 PM • Firewall Global</p>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-error mt-1.5"></div>
+<div class="w-px flex-1 bg-outline-variant/20 my-1"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Unauthorized Access Blocked</p>
+<p class="text-[10px] text-on-surface-variant mt-1">11:20 AM • IP: 192.168.1.1</p>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-secondary mt-1.5"></div>
+<div class="w-px flex-1 bg-outline-variant/20 my-1"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">New Asset Discovered</p>
+<p class="text-[10px] text-on-surface-variant mt-1">09:15 AM • AWS Lambda-77x</p>
+</div>
+</div>
+<!-- Log Item 4 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+<div class="w-px flex-1 bg-outline-variant/20 my-1"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Weekly Audit Complete</p>
+<p class="text-[10px] text-on-surface-variant mt-1">08:00 AM • System Engine</p>
+</div>
+</div>
+<!-- Log Item 5 -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Login Success</p>
+<p class="text-[10px] text-on-surface-variant mt-1">07:55 AM • Alex Chen (Admin)</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-3 rounded-lg border border-outline-variant/10 text-xs font-bold font-label hover:bg-surface-container-highest transition-colors">
+                        VIEW ALL LOGS
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for Contextual Action -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 rounded-xl bg-primary shadow-[0_8px_32px_rgba(210,187,255,0.3)] flex items-center justify-center text-on-primary transition-transform hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined text-3xl" data-icon="add" style="font-variation-settings: 'wght' 700;">add</span>
+</button>
+</div>
+</body></html>

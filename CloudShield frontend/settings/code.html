@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#544432",
+              "primary": "#d2bbff",
+              "inverse-on-surface": "#303036",
+              "tertiary-fixed": "#e8ddff",
+              "on-primary-fixed": "#25005a",
+              "outline-variant": "#4a4455",
+              "primary-container": "#7c3aed",
+              "on-primary": "#3f008e",
+              "surface-container-high": "#2a292f",
+              "on-tertiary-fixed-variant": "#4f319c",
+              "surface-container-highest": "#35343a",
+              "on-primary-fixed-variant": "#5a00c6",
+              "surface": "#131318",
+              "error-container": "#93000a",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#21005e",
+              "outline": "#958da1",
+              "inverse-primary": "#732ee4",
+              "surface-container": "#1f1f25",
+              "surface-dim": "#131318",
+              "on-secondary-fixed": "#25190a",
+              "on-background": "#e4e1e9",
+              "tertiary-container": "#6f54bf",
+              "surface-container-lowest": "#0e0e13",
+              "surface-bright": "#39383e",
+              "secondary-container": "#564634",
+              "tertiary": "#cebdff",
+              "surface-variant": "#35343a",
+              "primary-fixed": "#eaddff",
+              "inverse-surface": "#e4e1e9",
+              "on-tertiary-container": "#ebe1ff",
+              "on-error-container": "#ffdad6",
+              "on-secondary-container": "#cbb59d",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#d2bbff",
+              "on-secondary": "#3c2e1d",
+              "on-surface-variant": "#ccc3d8",
+              "surface-container-low": "#1b1b20",
+              "secondary-fixed": "#f7dec5",
+              "secondary-fixed-dim": "#dac3ab",
+              "surface-tint": "#d2bbff",
+              "tertiary-fixed-dim": "#cebdff",
+              "on-tertiary": "#381385",
+              "on-primary-container": "#ede0ff",
+              "background": "#131318",
+              "secondary": "#dac3ab",
+              "on-surface": "#e4e1e9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #4a4455; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container/30">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#131318]/70 backdrop-blur-3xl shadow-[24px_0_48px_rgba(0,0,0,0.4)] z-[60] flex flex-col p-4 space-y-2 font-['Manrope'] antialiased tracking-tight">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-white text-lg" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-[#D2BBFF]">CloudShield</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50">Secure SaaS</p>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">home</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dns</span>
+<span class="text-sm font-medium">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">description</span>
+<span class="text-sm font-medium">Policies</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">warning</span>
+<span class="text-sm font-medium">Alerts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">terminal</span>
+<span class="text-sm font-medium">Auto-Heal Logs</span>
+</a>
+<!-- Active State for Settings Page -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#D2BBFF] bg-[#7C3AED]/20 rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.4)] border-r-2 border-[#7C3AED]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="pt-4 mt-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-error transition-colors hover:bg-[#2A292F] rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-50 bg-[#131318]/70 backdrop-blur-[32px] border-b border-[#4A4455]/10 flex justify-between items-center px-8">
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant font-label text-[10px] tracking-[0.2em] uppercase">Control Center</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#d2bbff]"></span>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#CCC3D8] hover:text-[#D2BBFF] transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/20"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">Alex Chen</p>
+<p class="text-[10px] text-on-surface-variant">Admin Access</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border border-outline-variant/30 object-cover" data-alt="Professional studio portrait of a man with short dark hair in a dark suit with soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSZPAthet_x6zCASt6nqMllRlLwbrEF1fnfL6PcWZY5PqitvPeZLhOibNopVMPQAvKA_6zU73RwKAu5L43lJQIbzbeRWgrKmp6JmSn1RitzRoU3HZ-zReTeaIjOeR1WhMaunOoHuRdT1YruOVAg5LUAd56pCRL2zOub5Sas8VUZQESyqve8i1LflRLd5ieq8tavpGXoi7noo7QGBPNK3kYCgqYhLwMCPRvrmo-ALfnHTzMzkN8bGQiizJpqMBL54KbbZVCGMoVP5en"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-20 px-12 min-h-screen">
+<div class="max-w-5xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12">
+<h2 class="font-headline text-5xl font-extrabold tracking-tight text-on-surface mb-2">Settings</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">Configure your global security parameters and account preferences. Changes are applied across all CloudShield nodes in real-time.</p>
+</div>
+<!-- Bento Grid Settings Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Account Section (Asymmetric Large Column) -->
+<section class="col-span-12 lg:col-span-8 space-y-8">
+<div class="bg-surface-container-low rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl">manage_accounts</span>
+<h3 class="font-headline text-2xl font-bold tracking-tight">Account Identity</h3>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all placeholder:text-on-surface-variant/30 font-medium" type="text" value="Alex Chen"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1">Work Email</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" type="email" value="alex.chen@cloudshield.io"/>
+</div>
+<div class="col-span-2 space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1">Organization Domain</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest/50 border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface-variant cursor-not-allowed italic" readonly="" type="text" value="https://cloudshield.io/org/enterprise-alpha"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant/40 text-sm">lock</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-8 shadow-sm" id="cloud-settings-card">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl">cloud_sync</span>
+<div>
+<h3 class="font-headline text-2xl font-bold tracking-tight">Cloud Connection</h3>
+<p class="text-sm text-on-surface-variant mt-1">Update provider credentials without leaving the control plane.</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsCloudProvider">Provider</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsCloudProvider">
+<option value="aws">AWS</option>
+<option value="gcp">GCP</option>
+<option value="azure">Azure</option>
+</select>
+</div>
+<div class="space-y-4" data-settings-provider-panel="aws">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsAwsAccessKey">Access Key</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsAwsAccessKey" placeholder="AKIA..." type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsAwsRegion">Region</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsAwsRegion" placeholder="us-east-1" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsAwsSecretKey">Secret Key</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsAwsSecretKey" placeholder="Enter a new secret key to rotate credentials" type="password"/>
+</div>
+</div>
+<div class="space-y-4 hidden" data-settings-provider-panel="gcp">
+<div class="flex items-center gap-3">
+<button class="flex-1 bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-left text-on-surface hover:border-primary/20 transition-all font-medium" id="settingsGcpUploadButton" type="button">
+<span class="material-symbols-outlined mr-2 align-middle">upload_file</span>
+Upload Service Account JSON
+</button>
+<input accept=".json,application/json" class="hidden" id="settingsGcpServiceAccountFile" type="file"/>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface-variant outline-none transition-all font-medium" id="settingsGcpFileName" placeholder="No file selected" readonly="" type="text"/>
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsGcpServiceAccountJson">Service Account JSON</label>
+<textarea class="w-full min-h-[160px] bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium resize-y" id="settingsGcpServiceAccountJson" placeholder="{&quot;type&quot;:&quot;service_account&quot;,...}"></textarea>
+</div>
+</div>
+<div class="space-y-4 hidden" data-settings-provider-panel="azure">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsAzureTenantId">Tenant ID</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsAzureTenantId" placeholder="Tenant ID" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsAzureClientId">Client ID</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsAzureClientId" placeholder="Client ID" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsAzureClientSecret">Client Secret</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsAzureClientSecret" placeholder="Enter a new client secret to rotate credentials" type="password"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant/70 ml-1" for="settingsAzureSubscriptionId">Subscription ID</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary/40 focus:border-primary/40 outline-none transition-all font-medium" id="settingsAzureSubscriptionId" placeholder="Subscription ID" type="text"/>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant" id="cloudSettingsStatus">No cloud connected yet.</p>
+</div>
+</div>
+<!-- Security Protocols -->
+<div class="bg-surface-container-low rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl">shield_with_heart</span>
+<h3 class="font-headline text-2xl font-bold tracking-tight">System Protocols</h3>
+</div>
+<div class="space-y-6">
+<!-- Toggle 1: Auto-Healing -->
+<div class="flex items-center justify-between p-6 rounded-xl bg-surface-container-lowest border border-outline-variant/5 hover:border-primary/20 transition-all group">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-2xl">magic_button</span>
+</div>
+<div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Enable Autonomous Healing</p>
+<p class="text-sm text-on-surface-variant">Automatically deploy patches and rotate keys when threats are detected.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container shadow-inner"></div>
+</label>
+</div>
+<!-- Toggle 2: Notifications -->
+<div class="flex items-center justify-between p-6 rounded-xl bg-surface-container-lowest border border-outline-variant/5 hover:border-primary/20 transition-all group">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-2xl">notifications_active</span>
+</div>
+<div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Real-time Alerting</p>
+<p class="text-sm text-on-surface-variant">Receive push notifications for critical security events and breaches.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container shadow-inner"></div>
+</label>
+</div>
+<!-- Additional Option: Logging -->
+<div class="flex items-center justify-between p-6 rounded-xl bg-surface-container-lowest border border-outline-variant/5 hover:border-primary/20 transition-all group">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-2xl">history_edu</span>
+</div>
+<div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Extended Audit Logs</p>
+<p class="text-sm text-on-surface-variant">Retain system access logs for 365 days instead of the standard 30.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container shadow-inner"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Sidebar (Asymmetric Small Column) -->
+<aside class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Status Card -->
+<div class="bg-gradient-to-br from-primary-container to-secondary-container rounded-2xl p-8 text-white relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-[10px] font-label font-bold uppercase tracking-[0.2em] opacity-80 mb-4">Plan Status</p>
+<h4 class="text-3xl font-headline font-extrabold mb-2 tracking-tight">Enterprise Pro</h4>
+<p class="text-white/70 text-sm mb-6 leading-relaxed">Your organization is protected by Tier 4 security encryption and autonomous response.</p>
+<button class="w-full bg-white text-primary-container font-bold py-3 rounded-lg text-sm hover:shadow-xl hover:shadow-black/20 transition-all active:scale-95">Manage Subscription</button>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[160px]">verified_user</span>
+</div>
+</div>
+<!-- Appearance Section -->
+<div class="bg-surface-container-high rounded-xl p-8 border border-outline-variant/5 shadow-2xl">
+<h4 class="text-lg font-bold mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">palette</span>
+                            Interface
+                        </h4>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant font-medium">Color Mode</span>
+<div class="flex bg-surface-container-lowest p-1 rounded-lg">
+<button class="px-3 py-1.5 rounded-md bg-surface-container-highest text-primary text-xs font-bold">Dark</button>
+<button class="px-3 py-1.5 rounded-md text-on-surface-variant text-xs font-bold hover:text-on-surface">Light</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant font-medium">Compact View</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-lowest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="bg-error-container/10 rounded-xl p-8 border border-error-container/20">
+<h4 class="text-error font-bold mb-4 flex items-center gap-3">
+<span class="material-symbols-outlined">warning_amber</span>
+                            Danger Zone
+                        </h4>
+<p class="text-xs text-on-error-container/70 mb-6 leading-relaxed">Permanently delete your account and all associated cloud security data. This action is irreversible.</p>
+<button class="w-full border border-error-container/40 text-error font-bold py-3 rounded-lg text-xs hover:bg-error-container/20 transition-colors active:scale-95">Delete Account</button>
+</div>
+</aside>
+</div>
+<!-- Footer Actions -->
+<div class="mt-12 flex justify-end items-center gap-6 pt-12 border-t border-outline-variant/10">
+<button class="text-on-surface-variant font-bold text-sm hover:text-on-surface transition-colors">Discard Changes</button>
+<button class="bg-primary-container text-white px-10 py-4 rounded-xl font-headline font-bold text-sm shadow-lg shadow-primary-container/30 hover:scale-[1.02] active:scale-95 transition-all">
+                    Save Parameters
+                </button>
+</div>
+</div>
+</main>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-secondary-container/10 rounded-full blur-[100px]"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(#ffffff03_1px,transparent_1px)] [background-size:32px_32px] opacity-30"></div>
+</div>
+</body></html>

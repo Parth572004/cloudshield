@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudShield | Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#544432",
+              "primary": "#d2bbff",
+              "inverse-on-surface": "#303036",
+              "tertiary-fixed": "#e8ddff",
+              "on-primary-fixed": "#25005a",
+              "outline-variant": "#4a4455",
+              "primary-container": "#7c3aed",
+              "on-primary": "#3f008e",
+              "surface-container-high": "#2a292f",
+              "on-tertiary-fixed-variant": "#4f319c",
+              "surface-container-highest": "#35343a",
+              "on-primary-fixed-variant": "#5a00c6",
+              "surface": "#131318",
+              "error-container": "#93000a",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#21005e",
+              "outline": "#958da1",
+              "inverse-primary": "#732ee4",
+              "surface-container": "#1f1f25",
+              "surface-dim": "#131318",
+              "on-secondary-fixed": "#25190a",
+              "on-background": "#e4e1e9",
+              "tertiary-container": "#6f54bf",
+              "surface-container-lowest": "#0e0e13",
+              "surface-bright": "#39383e",
+              "secondary-container": "#564634",
+              "tertiary": "#cebdff",
+              "surface-variant": "#35343a",
+              "primary-fixed": "#eaddff",
+              "inverse-surface": "#e4e1e9",
+              "on-tertiary-container": "#ebe1ff",
+              "on-error-container": "#ffdad6",
+              "on-secondary-container": "#cbb59d",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#d2bbff",
+              "on-secondary": "#3c2e1d",
+              "on-surface-variant": "#ccc3d8",
+              "surface-container-low": "#1b1b20",
+              "secondary-fixed": "#f7dec5",
+              "secondary-fixed-dim": "#dac3ab",
+              "surface-tint": "#d2bbff",
+              "tertiary-fixed-dim": "#cebdff",
+              "on-tertiary": "#381385",
+              "on-primary-container": "#ede0ff",
+              "background": "#131318",
+              "secondary": "#dac3ab",
+              "on-surface": "#e4e1e9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(218, 195, 171, 0.05) 0%, transparent 40%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(53, 52, 58, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(74, 68, 85, 0.1);
+        }
+        .step-pulse {
+            position: relative;
+        }
+        .step-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background: #d2bbff;
+            opacity: 0.2;
+            filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="font-body text-on-background min-h-screen flex flex-col">
+<!-- Header Navigation (Simplified for Onboarding) -->
+<header class="h-20 flex items-center px-8 md:px-12 justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(124,58,237,0.4)]">
+<span class="material-symbols-outlined text-on-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<span class="font-headline font-extrabold text-xl tracking-tighter text-on-surface">CloudShield</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<span class="text-on-surface-variant text-sm font-medium">Step 1 of 3</span>
+<div class="w-32 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-1/3 h-full bg-primary-container"></div>
+</div>
+</div>
+<div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors text-sm font-medium">Exit</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-6 py-12">
+<!-- Content Container -->
+<div class="w-full max-w-4xl space-y-12">
+<!-- Stepper Visual -->
+<div class="flex items-center justify-between max-w-2xl mx-auto relative">
+<div class="absolute top-5 left-0 w-full h-[2px] bg-surface-container-highest -z-10"></div>
+<div class="absolute top-5 left-0 w-1/2 h-[2px] bg-primary-container -z-10 transition-all duration-700"></div>
+<!-- Step 1: Active -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center step-pulse ring-4 ring-background">
+<span class="material-symbols-outlined text-on-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">cloud</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-widest font-bold text-primary">Connect Cloud</span>
+</div>
+<!-- Step 2: Inactive -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center ring-4 ring-background">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">key</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Credentials</span>
+</div>
+<!-- Step 3: Inactive -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center ring-4 ring-background">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">security</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Start Scan</span>
+</div>
+</div>
+<!-- Main Card -->
+<div class="glass-panel rounded-2xl p-8 md:p-12 shadow-[24px_0_48px_rgba(0,0,0,0.4)]">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<!-- Left: Text Content -->
+<div class="space-y-6">
+<div class="space-y-2">
+<h1 class="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface leading-tight">
+                                Establish your <br/><span class="text-primary">secure perimeter.</span>
+</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                                Select your primary cloud infrastructure to begin the integration. CloudShield will deploy a read-only observer to analyze your posture.
+                            </p>
+</div>
+<div class="space-y-4">
+<!-- Cloud Provider Options -->
+<button class="w-full flex items-center justify-between p-4 rounded-xl border border-primary/40 bg-primary-container/10 group transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">dns</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-on-surface">Amazon Web Services</p>
+<p class="text-xs text-on-surface-variant">Recommended for high-scale enterprise</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl border border-transparent bg-surface-container-low hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">domain</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-on-surface-variant">Google Cloud Platform</p>
+<p class="text-xs text-on-surface-variant/60">Standard API integration</p>
+</div>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl border border-transparent bg-surface-container-low hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">grid_view</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-on-surface-variant">Microsoft Azure</p>
+<p class="text-xs text-on-surface-variant/60">Enterprise Active Directory sync</p>
+</div>
+</div>
+</button>
+</div>
+<div class="pt-4">
+<button class="w-full py-4 px-8 rounded-xl bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-headline font-bold text-lg shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:scale-[1.02] active:scale-95 transition-all">
+                                Next Step
+                            </button>
+</div>
+</div>
+<!-- Right: Decorative Illustration -->
+<div class="hidden md:block relative">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl relative group">
+<img class="w-full h-full object-cover grayscale-[0.2] hover:scale-110 transition-transform duration-[2000ms]" data-alt="abstract 3d visualization of a secure digital cloud network with glowing purple nodes and sand-colored connections on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIm6IIjlG_MND-D2mWlLQ5dIJsn3nyQSRvg9dzHHdrAHzhVXbErCo_F4uvQFLp8nUh2PYcTeXSQ82iF4zS5y-ko9LjR7DqxeMDz6B5DhF20EnLimg465iGh7FIvlxyWHSpMPi6DVywccObcKgUyUkSaLJwm0f2deHZ-Ph88uLfMtifv9Mlm3EHQIQTkBvwohr5US-ZBjk3mjIIlwjavYqduHpP1pT0ytigcakvyj3TGDOpiJAQ22dlfcuAsSCjzQubMnZBRJXO9j-J"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<!-- Floating Data Badge -->
+<div class="absolute bottom-6 left-6 right-6 glass-panel p-4 rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#d2bbff]"></div>
+<span class="text-xs font-label uppercase tracking-tighter text-on-surface">System ready for deployment</span>
+</div>
+</div>
+</div>
+<!-- Decorative Accents -->
+<div class="absolute -top-4 -right-4 w-24 h-24 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-8 -left-8 w-32 h-32 bg-secondary-container/10 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+<!-- Footer Help -->
+<div class="text-center space-y-4">
+<p class="text-on-surface-variant text-sm">
+                    Need assistance with your configuration? <a class="text-primary hover:underline underline-offset-4" href="#">Talk to an engineer</a>
+</p>
+<div class="flex items-center justify-center gap-8 opacity-40 grayscale">
+<img class="h-6" data-alt="AWS logo monochrome" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu--eAI5j3fVnpSo2UO8I9KYh_MI_SgUpH09op1QUmJWleNTGN9q5EyaiihYpLXkMXMgwO-YwnObHleBPSYPvxLVArudOTkigmMxZ-CapeZN_YxdQZlNOh2lk3L1YwxqMQgGrZN_8modM1TbaVXZ4GZ8rCeIXNFyTPTRpYBZXAJcg9Gmlrf2mfYdH8cfpdCLLk4aDFA1RAIf9DoPmn3xbm9yhYdz2rRRDyRDkvneghjvoADGn5nsXBruJD6c41S9DgKJstg7Y229sZ"/>
+<img class="h-6" data-alt="Google Cloud logo monochrome" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK9hPTnqz-R3LK-0zkOEdTxmzA155QpKScOQeLSQfFTskiFy0HEaXYN71uApnIePgEvx6dxjJOhsscr81LNdsT9DuBwqozvjr_JdFPUPNWhi1a1jdRZxHT-HlNbHFo7O4um82jKuqX9UN-SpenemiI5gwNrZOIWNdGCMPl1wj4OwYyt-VmBU4jOv-QV8ajR75lyDMI2dGDSfhkhVP5VOfM_m8SmItsQna_zQsvkQfcjWG11svEyGxqbcQdiS5H9ngbnKuNzM49IM1g"/>
+<img class="h-6" data-alt="Microsoft Azure logo monochrome" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTAkhv3fPRPjU6CRi_uOSVQ2SPitBKTrgSY06fekwT57e0HWnsGTg8RD1z4oEOsrnpPJ-om0atK0YgyieDtjNRBPi_6ASptgX_kzNIXRSIlfgpzavpqBZQ1O0cN3S4599zaV12fE4I8h8YkEWNFmCa6FupPqGRWGOTNqH1j3pKUE3qfVtz6NXGZ0yGCaF40n6aHlmzaJic6upCxJyQoQ1DBK4fQKroprYvy3cRPOhDoOi_nUEfgqOwGqvn4IFZb2OebcKMn8HKELMW"/>
+</div>
+</div>
+</div>
+</main>
+<!-- Global Pulse Indicator (Bottom Right) -->
+<div class="fixed bottom-8 right-8 flex items-center gap-3 glass-panel px-4 py-2 rounded-full border border-outline-variant/10">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#d2bbff]"></div>
+<span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant font-bold">Sentinel: Active</span>
+</div>
+</body></html>

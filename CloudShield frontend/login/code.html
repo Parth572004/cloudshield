@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudShield | Secure Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#544432",
+              "primary": "#d2bbff",
+              "inverse-on-surface": "#303036",
+              "tertiary-fixed": "#e8ddff",
+              "on-primary-fixed": "#25005a",
+              "outline-variant": "#4a4455",
+              "primary-container": "#7c3aed",
+              "on-primary": "#3f008e",
+              "surface-container-high": "#2a292f",
+              "on-tertiary-fixed-variant": "#4f319c",
+              "surface-container-highest": "#35343a",
+              "on-primary-fixed-variant": "#5a00c6",
+              "surface": "#131318",
+              "error-container": "#93000a",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#21005e",
+              "outline": "#958da1",
+              "inverse-primary": "#732ee4",
+              "surface-container": "#1f1f25",
+              "surface-dim": "#131318",
+              "on-secondary-fixed": "#25190a",
+              "on-background": "#e4e1e9",
+              "tertiary-container": "#6f54bf",
+              "surface-container-lowest": "#0e0e13",
+              "surface-bright": "#39383e",
+              "secondary-container": "#564634",
+              "tertiary": "#cebdff",
+              "surface-variant": "#35343a",
+              "primary-fixed": "#eaddff",
+              "inverse-surface": "#e4e1e9",
+              "on-tertiary-container": "#ebe1ff",
+              "on-error-container": "#ffdad6",
+              "on-secondary-container": "#cbb59d",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#d2bbff",
+              "on-secondary": "#3c2e1d",
+              "on-surface-variant": "#ccc3d8",
+              "surface-container-low": "#1b1b20",
+              "secondary-fixed": "#f7dec5",
+              "secondary-fixed-dim": "#dac3ab",
+              "surface-tint": "#d2bbff",
+              "tertiary-fixed-dim": "#cebdff",
+              "on-tertiary": "#381385",
+              "on-primary-container": "#ede0ff",
+              "background": "#131318",
+              "secondary": "#dac3ab",
+              "on-surface": "#e4e1e9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(27, 27, 32, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+            transform: translateY(-1px);
+        }
+        .bg-blob {
+            filter: blur(120px);
+            position: absolute;
+            z-index: 0;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex items-center justify-center overflow-hidden relative">
+<!-- Ambient Background Blobs -->
+<div class="bg-blob w-[500px] h-[500px] bg-primary-container rounded-full -top-48 -left-24"></div>
+<div class="bg-blob w-[400px] h-[400px] bg-secondary rounded-full -bottom-24 -right-12"></div>
+<div class="bg-blob w-[300px] h-[300px] bg-primary rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.05]"></div>
+<main class="relative z-10 w-full max-w-md px-6">
+<!-- Logo Branding -->
+<div class="flex flex-col items-center mb-10">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(124,58,237,0.3)]">
+<span class="material-symbols-outlined text-white text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<h1 class="font-headline text-2xl font-extrabold tracking-tighter text-on-surface">CloudShield</h1>
+<p class="font-label text-sm uppercase tracking-widest text-on-surface-variant mt-1 opacity-60">Identity Perimeter</p>
+</div>
+<!-- Login Card -->
+<div class="glass-card rounded-xl p-10 shadow-2xl">
+<header class="mb-8">
+<h2 class="font-headline text-xl font-bold text-on-surface">Welcome back</h2>
+<p class="text-on-surface-variant text-sm mt-2">Enter your credentials to access your secure workspace.</p>
+</header>
+<form action="#" class="space-y-6">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant ml-1" for="email">Email Address</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-lg group-focus-within:text-primary transition-colors">mail</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 bg-surface-container-lowest border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary text-on-surface placeholder:text-outline/40 transition-all outline-none" id="email" name="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant" for="password">Password</label>
+<a class="text-[11px] font-medium text-primary hover:text-primary-fixed transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-lg group-focus-within:text-primary transition-colors">lock</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 bg-surface-container-lowest border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary text-on-surface placeholder:text-outline/40 transition-all outline-none" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full py-4 bg-primary-container text-white font-headline font-bold rounded-lg glow-button flex items-center justify-center gap-2 group" type="submit">
+<span>Login to Workspace</span>
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Links -->
+<footer class="mt-8 pt-8 border-t border-outline-variant/10 text-center">
+<p class="text-on-surface-variant text-sm">
+                    Don't have an account? 
+                    <a class="text-secondary font-semibold hover:underline underline-offset-4 ml-1" href="#">Sign up</a>
+</p>
+</footer>
+</div>
+<!-- Decorative Security Tag -->
+<div class="mt-8 flex items-center justify-center gap-4 opacity-40 grayscale">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="text-[10px] font-label uppercase tracking-tighter">AES-256 Encrypted</span>
+</div>
+<div class="w-1 h-1 bg-outline-variant rounded-full"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">gpp_good</span>
+<span class="text-[10px] font-label uppercase tracking-tighter">SOC2 Compliant</span>
+</div>
+</div>
+</main>
+<!-- Visual Texture Element (Bottom Left) -->
+<div class="fixed bottom-12 left-12 hidden lg:block max-w-xs pointer-events-none">
+<div class="h-px w-24 bg-gradient-to-r from-primary/40 to-transparent mb-6"></div>
+<p class="font-headline text-3xl font-bold text-on-surface leading-tight tracking-tight opacity-20">
+            Secure by Design.<br/>Private by Default.
+        </p>
+</div>
+</body></html>

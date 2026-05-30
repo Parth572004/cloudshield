@@ -11,7 +11,12 @@ router.post(
     body("email").trim().isEmail().withMessage("Enter a valid email address.").normalizeEmail(),
     body("password")
       .isLength({ min: 8 })
-      .withMessage("Password must be at least 8 characters.")
+      .withMessage("Password must be at least 8 characters."),
+    body("cloudProvider")
+      .trim()
+      .isIn(["aws", "gcp", "azure"])
+      .withMessage("Select AWS, GCP, or Azure."),
+    body("cloudConfig").isObject().withMessage("Cloud credentials are required.")
   ],
   register
 );

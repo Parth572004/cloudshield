@@ -1,9 +1,11 @@
 const { Storage } = require("@google-cloud/storage");
 const { hasCredentials } = require("./gcpScannerService");
 
-async function makeBucketPrivate(bucketName) {
+async function makeBucketPrivate(bucketName, options = {}) {
+  const serviceAccount = options.serviceAccount || null;
   const storage = new Storage({
-    projectId: process.env.GCP_PROJECT_ID || undefined
+    projectId: serviceAccount?.project_id || process.env.GCP_PROJECT_ID || undefined,
+    credentials: serviceAccount || undefined
   });
   const bucket = storage.bucket(bucketName);
   const [policy] = await bucket.iam.getPolicy({ requestedPolicyVersion: 3 });
@@ -20,7 +22,7 @@ async function makeBucketPrivate(bucketName) {
   await bucket.iam.setPolicy(policy);
 }
 
-async function autoHealViolation(violation) {
+async function autoHealViolation(violation, options = {}) {
   if (violation.action !== "make_private") {
     return {
       success: false,
@@ -29,7 +31,20 @@ async function autoHealViolation(violation) {
     };
   }
 
-  if (!hasCredentials()) {
+  if (violation.provider !== "gcp") {
+    return {
+      success: true,
+      simulated: true,
+      resource: {
+        public: false,
+        autoHealed: true,
+        status: "secure",
+        activityLabel: `Auto-healed in ${String(violation.provider || "cloud").toUpperCase()} mock mode`
+      }
+    };
+  }
+
+  if (!hasCredentials(options)) {
     return {
       success: true,
       simulated: true,
@@ -42,7 +57,7 @@ async function autoHealViolation(violation) {
     };
   }
 
-  await makeBucketPrivate(violation.resourceName);
+  await makeBucketPrivate(violation.resourceName, options);
 
   return {
     success: true,

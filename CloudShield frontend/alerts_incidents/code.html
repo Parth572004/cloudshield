@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudShield | Alerts &amp; Incidents</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#544432",
+              "primary": "#d2bbff",
+              "inverse-on-surface": "#303036",
+              "tertiary-fixed": "#e8ddff",
+              "on-primary-fixed": "#25005a",
+              "outline-variant": "#4a4455",
+              "primary-container": "#7c3aed",
+              "on-primary": "#3f008e",
+              "surface-container-high": "#2a292f",
+              "on-tertiary-fixed-variant": "#4f319c",
+              "surface-container-highest": "#35343a",
+              "on-primary-fixed-variant": "#5a00c6",
+              "surface": "#131318",
+              "error-container": "#93000a",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#21005e",
+              "outline": "#958da1",
+              "inverse-primary": "#732ee4",
+              "surface-container": "#1f1f25",
+              "surface-dim": "#131318",
+              "on-secondary-fixed": "#25190a",
+              "on-background": "#e4e1e9",
+              "tertiary-container": "#6f54bf",
+              "surface-container-lowest": "#0e0e13",
+              "surface-bright": "#39383e",
+              "secondary-container": "#564634",
+              "tertiary": "#cebdff",
+              "surface-variant": "#35343a",
+              "primary-fixed": "#eaddff",
+              "inverse-surface": "#e4e1e9",
+              "on-tertiary-container": "#ebe1ff",
+              "on-error-container": "#ffdad6",
+              "on-secondary-container": "#cbb59d",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#d2bbff",
+              "on-secondary": "#3c2e1d",
+              "on-surface-variant": "#ccc3d8",
+              "surface-container-low": "#1b1b20",
+              "secondary-fixed": "#f7dec5",
+              "secondary-fixed-dim": "#dac3ab",
+              "surface-tint": "#d2bbff",
+              "tertiary-fixed-dim": "#cebdff",
+              "on-tertiary": "#381385",
+              "on-primary-container": "#ede0ff",
+              "background": "#131318",
+              "secondary": "#dac3ab",
+              "on-surface": "#e4e1e9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(19, 19, 24, 0.7);
+            backdrop-filter: blur(32px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar (from JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#131318]/70 backdrop-blur-3xl shadow-[24px_0_48px_rgba(0,0,0,0.4)] z-[60] font-['Manrope'] antialiased tracking-tight">
+<div class="flex flex-col h-full p-4 space-y-2">
+<div class="px-4 py-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_20px_rgba(124,58,237,0.3)]">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h2 class="text-xl font-bold tracking-tighter text-[#D2BBFF]">CloudShield</h2>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50">Secure SaaS</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95">home</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95">dns</span>
+<span class="text-sm font-medium">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95">description</span>
+<span class="text-sm font-medium">Policies</span>
+</a>
+<!-- Active Tab: Alerts -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#D2BBFF] bg-[#7C3AED]/20 rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.4)] border-r-2 border-[#7C3AED]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-sm font-bold">Alerts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95">terminal</span>
+<span class="text-sm font-medium">Auto-Heal Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#CCC3D8] hover:text-[#E4E1E9] transition-colors hover:bg-[#2A292F] rounded-lg group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95">account_circle</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-error/80 hover:text-error transition-colors hover:bg-error-container/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (from JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-50 bg-[#131318]/70 backdrop-blur-[32px] border-b border-[#4A4455]/10 flex justify-between items-center px-8 font-['Manrope'] text-sm font-medium">
+<div class="flex items-center gap-4">
+<h1 class="text-lg font-bold tracking-tight text-on-surface">Security Operations Center</h1>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/10">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(210,187,255,0.6)] animate-pulse"></span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Live Monitoring</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#CCC3D8] hover:text-[#D2BBFF] transition-all cursor-pointer active:scale-95 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full border-2 border-surface"></span>
+</button>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/20">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant">Security Architect</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up headshot of a professional man in his late 30s with short hair and glasses in a dark modern studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE9_wevHXnNYUI30g5eJzE0X4RRyQ7faUOOldICqf7Th9whZsPQ0vWnjvzvEboZPMffho74Xg5ko_FPy-4oyb8EevaO9l4619PX0PghvJc8VjWIs-WSWRmlER6I56Pz-iTPtmFi8sp9ICHVu3Ucdd_QYGuuivw6SmLDa_BIzGuJqm9xDiwxBQQXaOYA9vAUn_I5A-Q0BQrq2NboeebQnUCvSpgFhBgyvgD3yvKF1jDG6YEh0erOgkFgAHFHE3ZxCLC1ck_Tw5Pc23v"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-12 pb-12 min-h-screen">
+<!-- Header Section -->
+<header class="mb-16">
+<div class="flex items-end justify-between mb-4">
+<div>
+<p class="text-primary font-bold tracking-[0.3em] uppercase text-[11px] mb-2">Threat Intelligence</p>
+<h2 class="text-5xl font-extrabold tracking-tighter text-on-surface leading-none">Alerts</h2>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant px-6 py-3 rounded-xl border border-outline-variant/10 transition-all font-medium text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filter View
+                    </button>
+<button class="bg-primary-container text-on-primary-container px-6 py-3 rounded-xl font-bold text-sm shadow-[0_10px_30px_rgba(124,58,237,0.3)] hover:scale-105 transition-transform flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<p class="text-on-surface-variant max-w-2xl leading-relaxed text-lg font-light">
+                Monitor and respond to real-time security events across your infrastructure. These incidents are ranked by heuristic severity and impact vectors.
+            </p>
+</header>
+<!-- Stats Overview (Asymmetric Layout) -->
+<div class="grid grid-cols-12 gap-8 mb-20">
+<div class="col-span-8 bg-surface-container-low rounded-3xl p-8 flex items-center justify-between border-l-4 border-primary shadow-xl">
+<div class="space-y-1">
+<p class="text-on-surface-variant text-sm font-medium">Total active threats</p>
+<h3 class="text-6xl font-black text-on-surface tracking-tighter">142</h3>
+</div>
+<div class="flex gap-12 pr-8">
+<div class="text-center">
+<p class="text-error text-2xl font-bold">04</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Critical</p>
+</div>
+<div class="text-center">
+<p class="text-secondary text-2xl font-bold">18</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">High Risk</p>
+</div>
+<div class="text-center">
+<p class="text-on-surface text-2xl font-bold">120</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Resolved</p>
+</div>
+</div>
+</div>
+<div class="col-span-4 bg-secondary-container/20 rounded-3xl p-8 relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-secondary text-sm font-bold mb-4">Security Posture</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-on-secondary-container tracking-tighter">98.4%</span>
+<span class="text-xs text-secondary/70">Optimized</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-9xl">verified_user</span>
+</div>
+</div>
+</div>
+<!-- Alerts Timeline -->
+<section class="max-w-5xl mx-auto">
+<h4 class="text-xs font-bold text-on-surface-variant uppercase tracking-[0.4em] mb-12 flex items-center gap-4">
+<span>Recent Activity</span>
+<div class="flex-1 h-[1px] bg-outline-variant/20"></div>
+</h4>
+<div class="space-y-0 border-l border-outline-variant/20 ml-4 relative">
+<!-- Timeline Item: Critical -->
+<div class="relative pl-12 pb-12 group">
+<!-- Dot -->
+<div class="absolute left-[-5px] top-2 w-2.5 h-2.5 rounded-full bg-error ring-4 ring-surface ring-offset-0 shadow-[0_0_15px_rgba(255,180,171,0.6)]"></div>
+<!-- Content Card -->
+<div class="bg-surface-container-low rounded-2xl p-6 border border-transparent hover:border-error/20 hover:bg-surface-container-high transition-all cursor-pointer group-hover:translate-x-2">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-0.5 rounded-full bg-error-container/40 text-error text-[10px] font-bold uppercase tracking-widest">Critical</span>
+<span class="text-on-surface-variant text-xs">14:22 PM • Network Edge</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-error transition-colors">DDoS Mitigation Protocol Engaged</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30 group-hover:text-on-surface transition-all">chevron_right</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            Massive traffic spike detected from multiple autonomous systems (AS) targeting the port 443 load balancer. Adaptive throttling has been applied to suspicious nodes.
+                        </p>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">security</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tight">Assigned Architect</p>
+<p class="text-xs font-medium text-on-surface">Jordan Blackwood</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item: High -->
+<div class="relative pl-12 pb-12 group">
+<div class="absolute left-[-5px] top-2 w-2.5 h-2.5 rounded-full bg-secondary ring-4 ring-surface"></div>
+<div class="bg-surface-container-low rounded-2xl p-6 border border-transparent hover:border-secondary/20 hover:bg-surface-container-high transition-all cursor-pointer group-hover:translate-x-2">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-0.5 rounded-full bg-secondary-container/40 text-secondary text-[10px] font-bold uppercase tracking-widest">High Risk</span>
+<span class="text-on-surface-variant text-xs">11:05 AM • IAM</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-secondary transition-colors">Anomalous Root Access Attempt</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30 group-hover:text-on-surface">chevron_right</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            Successful login attempt from an unrecognized IP (Toronto, CA) using root credentials. User account has been temporarily locked pending multi-factor re-verification.
+                        </p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-xs font-medium text-secondary italic">Awaiting Response</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item: Medium -->
+<div class="relative pl-12 pb-12 group">
+<div class="absolute left-[-5px] top-2 w-2.5 h-2.5 rounded-full bg-on-surface-variant ring-4 ring-surface"></div>
+<div class="bg-surface-container-low rounded-2xl p-6 border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-high transition-all cursor-pointer group-hover:translate-x-2">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Medium</span>
+<span class="text-on-surface-variant text-xs">08:45 AM • Storage</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface">S3 Bucket Policy Modification</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30 group-hover:text-on-surface">chevron_right</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            A policy change was detected in the production-logs-01 bucket. Access remained private, but the change deviates from the standard security blueprint.
+                        </p>
+<div class="flex gap-2">
+<div class="px-3 py-1 bg-surface-container-lowest rounded-md border border-outline-variant/10 text-[10px] text-on-surface-variant">AWS-S3</div>
+<div class="px-3 py-1 bg-surface-container-lowest rounded-md border border-outline-variant/10 text-[10px] text-on-surface-variant">IAM-AUDIT</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item: Critical (Legacy) -->
+<div class="relative pl-12 pb-12 group">
+<div class="absolute left-[-5px] top-2 w-2.5 h-2.5 rounded-full bg-error/40 ring-4 ring-surface"></div>
+<div class="bg-surface-container-low/40 rounded-2xl p-6 border border-transparent grayscale hover:grayscale-0 transition-all cursor-pointer group-hover:translate-x-2">
+<div class="flex items-start justify-between mb-2">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-0.5 rounded-full bg-error-container/10 text-error/60 text-[10px] font-bold uppercase tracking-widest">Critical</span>
+<span class="text-on-surface-variant/40 text-xs">Yesterday • Core DB</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface/50 group-hover:text-on-surface">SQL Injection Pattern Blocked</h3>
+</div>
+<div class="flex items-center gap-1 text-primary text-xs font-bold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Resolved
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="flex justify-center mt-8">
+<button class="group flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-medium">
+                    Show older incidents
+                    <span class="material-symbols-outlined text-lg group-hover:translate-y-1 transition-transform">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Dynamic Context Card (Bento Style) -->
+<section class="grid grid-cols-3 gap-6 mt-24">
+<div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/5">
+<h5 class="font-bold text-lg mb-4">Threat Vectors</h5>
+<div class="space-y-4">
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+<span>External API</span>
+<span>75%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[40%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+<span>Internal IAM</span>
+<span>40%</span>
+</div>
+</div>
+</div>
+<div class="col-span-2 bg-[#7C3AED]/10 p-8 rounded-3xl border border-primary/20 flex gap-8 items-center">
+<div class="flex-1">
+<h5 class="font-bold text-2xl text-primary mb-2">AI-Powered Triage</h5>
+<p class="text-on-surface-variant leading-relaxed">CloudShield AI has successfully auto-remediated 84% of low-level incidents this month, saving your team approximately 140 hours of manual labor.</p>
+</div>
+<div class="w-32 h-32 rounded-2xl bg-primary-container flex items-center justify-center shadow-[0_0_40px_rgba(124,58,237,0.4)]">
+<span class="material-symbols-outlined text-5xl text-on-primary-container" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Space -->
+<footer class="ml-64 p-12 text-center">
+<p class="text-[10px] text-on-surface-variant/30 uppercase tracking-[0.5em]">Obsidian Sentinel Design System © 2024</p>
+</footer>
+</body></html>
